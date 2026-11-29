@@ -50,6 +50,7 @@ animations = [{
 [node name="Enemy" type="Node2D" unique_id=661886996]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1124438369]
+texture_filter = 1
 position = Vector2(88.99999, 78)
 scale = Vector2(2.578125, 2.359375)
 sprite_frames = SubResource("SpriteFrames_qi5v2")
