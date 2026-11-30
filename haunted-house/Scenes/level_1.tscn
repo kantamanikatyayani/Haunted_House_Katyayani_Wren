@@ -8,13 +8,14 @@
 [ext_resource type="Texture2D" uid="uid://c8on8eesugbnn" path="res://Art Assets/bag_of_cash.png" id="5_af3po"]
 [ext_resource type="Texture2D" uid="uid://cxdyuyct6w8t7" path="res://Inventory/chest.tres" id="6_uy8f0"]
 [ext_resource type="Texture2D" uid="uid://b3dt5313e8j58" path="res://Inventory/ring.tres" id="7_6r07y"]
+[ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="9_wrinw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qi5v2"]
 
 [node name="Level 1" type="Area2D" unique_id=1611272124]
 
-[node name="Player" parent="." unique_id=465855377 instance=ExtResource("1_xrdnt")]
-position = Vector2(28, 152)
+[node name="Player" parent="." unique_id=465855377 groups=["player"] instance=ExtResource("1_xrdnt")]
+position = Vector2(23, 137)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=700312973]
 position = Vector2(-3, 3)
@@ -23,23 +24,46 @@ shape = SubResource("CircleShape2D_qi5v2")
 [node name="doll" parent="." unique_id=155424401 instance=ExtResource("1_lsmp6")]
 position = Vector2(39, 40)
 item_texture = ExtResource("2_xrdnt")
+enable_glow = true
+glow_color = Color(0.4392157, 0.70980394, 1, 1)
+glow_energy = 0.35
+enable_bobbing = true
 
 [node name="key" parent="." unique_id=1678250540 instance=ExtResource("1_lsmp6")]
 position = Vector2(147, 32)
 item_texture = ExtResource("3_wrinw")
+enable_glint = true
+glint_interval = 4.5
 
 [node name="golden_apple" parent="." unique_id=842493507 instance=ExtResource("1_lsmp6")]
 position = Vector2(88, 29)
 item_texture = ExtResource("4_chwpn")
+enable_glow = true
+glow_energy = 0.9
 
 [node name="bagofcash" parent="." unique_id=997124824 instance=ExtResource("1_lsmp6")]
 position = Vector2(194, 17)
 item_texture = ExtResource("5_af3po")
+enable_glint = true
+glint_interval = 3.5
 
 [node name="chest" parent="." unique_id=1336565603 instance=ExtResource("1_lsmp6")]
 position = Vector2(251, 32)
 item_texture = ExtResource("6_uy8f0")
+enable_wiggle = true
 
 [node name="ring" parent="." unique_id=1886457794 instance=ExtResource("1_lsmp6")]
-position = Vector2(255, 99)
+position = Vector2(259, 102)
 item_texture = ExtResource("7_6r07y")
+enable_glow = true
+glow_color = Color(1, 0.6, 0.8, 1)
+enable_glint = true
+glint_interval = 3.0
+
+[node name="dress" parent="." unique_id=374687842 instance=ExtResource("1_lsmp6")]
+position = Vector2(94, 89)
+item_texture = ExtResource("9_wrinw")
+enable_glow = true
+glow_color = Color(0.7607843, 0.6, 1, 1)
+glow_energy = 0.3
+enable_bobbing = true
