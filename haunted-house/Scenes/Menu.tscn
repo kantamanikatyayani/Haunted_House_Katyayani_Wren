@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://bsme6latv3rh7"]
+[gd_scene format=3 uid="uid://80kum7h0hkss"]
 
-[ext_resource type="Texture2D" path="res://Art Assets/MenuLeftBehind.png" id="1_6pedr"]
-[ext_resource type="Texture2D" path="res://Art Assets/StartButton.png" id="2_syfuq"]
-[ext_resource type="Texture2D" path="res://Art Assets/QuitButton.png" id="3_s2c3o"]
-[ext_resource type="Texture2D" path="res://Art Assets/ControlButton.png" id="4_ma218"]
+[ext_resource type="Texture2D" uid="uid://bbdf7hal04sp7" path="res://Art Assets/MenuLeftBehind.png" id="1_6pedr"]
+[ext_resource type="Texture2D" uid="uid://ds01o3hiv43ta" path="res://Art Assets/StartButton.png" id="2_syfuq"]
+[ext_resource type="Texture2D" uid="uid://dalxg1232qow0" path="res://Art Assets/QuitButton.png" id="3_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://b3iqgn5l2ihh4" path="res://Art Assets/ControlButton.png" id="4_ma218"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ofxr"]
 texture = ExtResource("1_6pedr")
