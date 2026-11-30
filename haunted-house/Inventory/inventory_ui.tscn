@@ -112,3 +112,23 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 expand_mode = 1
+
+[node name="PickupNotification" type="PanelContainer" parent="." unique_id=1197180738]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 152.0
+offset_right = 176.0
+offset_bottom = 192.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PickupNotification" unique_id=196945446]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="PickupNotification/HBoxContainer" unique_id=735282309]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemLabel" type="Label" parent="PickupNotification/HBoxContainer" unique_id=1737571610]
+layout_mode = 2
+text = "Item Acquired!"

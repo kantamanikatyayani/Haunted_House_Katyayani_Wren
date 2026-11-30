@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://226mmieq4etw"]
 
 [ext_resource type="Script" uid="uid://opek3ksjf3su" path="res://Scenes/collectable_item.gd" id="1_smutq"]
+[ext_resource type="AudioStream" uid="uid://cth6fm3uajf5g" path="res://Art Assets/freesound_gamestudio-item-select-2-384927.mp3" id="2_4ey2o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rnc6p"]
+
+[sub_resource type="Gradient" id="Gradient_4ey2o"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ix6a0"]
+gradient = SubResource("Gradient_4ey2o")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.5)
 
 [node name="CollectableItem" type="Area2D" unique_id=155424401]
 script = ExtResource("1_smutq")
@@ -11,5 +21,12 @@ script = ExtResource("1_smutq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=221010086]
 shape = SubResource("CircleShape2D_rnc6p")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=743467116]
+stream = ExtResource("2_4ey2o")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1061926785]
+visible = false
+texture = SubResource("GradientTexture2D_ix6a0")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cth6fm3uajf5g"
+path="res://.godot/imported/freesound_gamestudio-item-select-2-384927.mp3-81d798ccc721df52000c5ed72b25d1cc.mp3str"
+
+[deps]
+
+source_file="res://Art Assets/freesound_gamestudio-item-select-2-384927.mp3"
+dest_files=["res://.godot/imported/freesound_gamestudio-item-select-2-384927.mp3-81d798ccc721df52000c5ed72b25d1cc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
