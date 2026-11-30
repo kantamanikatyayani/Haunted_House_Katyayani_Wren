@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://80kum7h0hkss"]
+
+[ext_resource type="Texture2D" uid="uid://bbdf7hal04sp7" path="res://Art Assets/MenuLeftBehind.png" id="1_6pedr"]
+[ext_resource type="Texture2D" uid="uid://ds01o3hiv43ta" path="res://Art Assets/StartButton.png" id="2_syfuq"]
+[ext_resource type="Texture2D" uid="uid://dalxg1232qow0" path="res://Art Assets/QuitButton.png" id="3_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://b3iqgn5l2ihh4" path="res://Art Assets/ControlButton.png" id="4_ma218"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ofxr"]
+texture = ExtResource("1_6pedr")
+
+[node name="Menu" type="Control" unique_id=2092088506]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=318670592]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 653.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_3ofxr")
+
+[node name="Start" type="Button" parent="." unique_id=1860688677]
+texture_filter = 1
+layout_mode = 0
+offset_left = 26.0
+offset_top = 131.0
+offset_right = 288.0
+offset_bottom = 273.0
+theme_override_colors/icon_pressed_color = Color(0.7254902, 0.6745098, 0.28235295, 0.78039217)
+theme_override_colors/icon_hover_color = Color(0.7254902, 0.6745098, 0.28235295, 0.6117647)
+theme_override_colors/icon_hover_pressed_color = Color(0.7254902, 0.6745098, 0.28235295, 0.6117647)
+icon = ExtResource("2_syfuq")
+flat = true
+alignment = 0
+expand_icon = true
+
+[node name="Quit" type="Button" parent="." unique_id=1267628817]
+texture_filter = 1
+layout_mode = 0
+offset_left = 39.0
+offset_top = 300.0
+offset_right = 329.0
+offset_bottom = 440.0
+theme_override_colors/icon_pressed_color = Color(0.7254902, 0.6745098, 0.28235295, 0.76862746)
+theme_override_colors/icon_hover_color = Color(0.7254902, 0.6745098, 0.28235295, 0.6117647)
+theme_override_colors/icon_hover_pressed_color = Color(0.7254902, 0.6745098, 0.28235295, 0.6117647)
+icon = ExtResource("3_s2c3o")
+flat = true
+expand_icon = true
+
+[node name="Controls" type="Button" parent="." unique_id=1302633229]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 200.0
+offset_right = 395.0
+offset_bottom = 376.0
+theme_override_colors/icon_pressed_color = Color(0.7254902, 0.6745098, 0.28235295, 0.73333335)
+theme_override_colors/icon_hover_color = Color(0.7254902, 0.6745098, 0.28235295, 0.6117647)
+theme_override_colors/icon_hover_pressed_color = Color(0.7254902, 0.6745098, 0.28235295, 0.6117647)
+icon = ExtResource("4_ma218")
+flat = true
+expand_icon = true

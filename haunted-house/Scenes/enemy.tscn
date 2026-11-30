@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bo8myyx4dvrmj" path="res://Art Assets/Enemy_animation_normal1.png" id="6_doop2"]
 [ext_resource type="Texture2D" uid="uid://di13y2v65trkq" path="res://Art Assets/Enemy_animation_normal2.png" id="7_5hcft"]
 [ext_resource type="Texture2D" uid="uid://dccsyf70w6hun" path="res://Art Assets/Enemy_animation_normal3.png" id="8_nnovl"]
-[ext_resource type="Script" uid="uid://fimarewdl2hb" path="res://animated_sprite_2d.gd" id="9_jmwgi"]
+[ext_resource type="Script" uid="uid://fimarewdl2hb" path="res://scripts/animated_sprite_2d.gd" id="9_jmwgi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qi5v2"]
 animations = [{
@@ -50,6 +50,7 @@ animations = [{
 [node name="Enemy" type="Node2D" unique_id=661886996]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1124438369]
+texture_filter = 1
 position = Vector2(88.99999, 78)
 scale = Vector2(2.578125, 2.359375)
 sprite_frames = SubResource("SpriteFrames_qi5v2")
