@@ -16,6 +16,15 @@ fill_to = Vector2(0.5, 0.5)
 
 [node name="CollectableItem" type="Area2D" unique_id=155424401]
 script = ExtResource("1_smutq")
+item_name = null
+enable_glow = null
+glow_color = null
+glow_energy = null
+pulse_glow = null
+enable_glint = null
+glint_interval = null
+enable_bobbing = null
+enable_wiggle = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2047870566]
 

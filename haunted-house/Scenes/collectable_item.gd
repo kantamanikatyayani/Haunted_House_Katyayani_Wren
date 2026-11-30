@@ -1,31 +1,3 @@
-#@tool
-#extends Area2D
-#
-#@export var item_texture: Texture2D:
-	#set(value):
-		#item_texture = value
-		#if has_node("Sprite2D"):
-			#$Sprite2D.texture = item_texture
-#
-#func _ready():
-	#if item_texture and has_node("Sprite2D"):
-		#$Sprite2D.texture = item_texture
-#
-#func _on_body_entered(body):
-	#if body.name == "Player" or body.is_in_group("player"):
-		#var inventory = get_tree().get_first_node_in_group("inventory_ui")
-		#if inventory and inventory.add_item(item_texture):
-			## 1. Hide the sprite and disable collision immediately so it can't be picked up twice
-			#$Sprite2D.visible = false
-			#$CollisionShape2D.set_deferred("disabled", true)
-			#
-			## 2. Play the pickup sound and wait for it to finish before deleting the node
-			#if has_node("AudioStreamPlayer2D") and $AudioStreamPlayer2D.stream != null:
-				#$AudioStreamPlayer2D.play()
-				#await $AudioStreamPlayer2D.finished
-				#
-			#queue_free()
-			
 @tool
 extends Area2D
 
