@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5mra6e0o3rrb"]
 
-[ext_resource type="PackedScene" uid="uid://c4jfveksfub6j" path="res://Scenes/player.tscn" id="1_dd4i7"]
+[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="1_dd4i7"]
 [ext_resource type="Texture2D" uid="uid://b36d63ikr3bu6" path="res://Art Assets/TilesetHallway.png" id="1_w2a43"]
 [ext_resource type="PackedScene" uid="uid://b7ph6jnmmrk6i" path="res://Scenes/chest.tscn" id="2_b34qr"]
 [ext_resource type="PackedScene" uid="uid://cq1pc3xedi0uk" path="res://Scenes/dialogue_box.tscn" id="3_t537q"]
@@ -66,8 +66,10 @@ layer_0/tile_data = PackedInt32Array(262143, 327680, 1, 196607, 327680, 0, 65535
 position = Vector2(9, 58)
 
 [node name="Player" parent="." unique_id=465855377 instance=ExtResource("1_dd4i7")]
-position = Vector2(-309, -107)
+position = Vector2(-98, 55)
 
 [node name="DialogueBox" parent="." unique_id=465946439 instance=ExtResource("3_t537q")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2123618900]
+position = Vector2(-38, -2)
+zoom = Vector2(3, 3)
