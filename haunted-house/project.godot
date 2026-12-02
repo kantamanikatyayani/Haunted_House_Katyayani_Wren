@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Haunted_House"
-run/main_scene="uid://80kum7h0hkss"
+run/main_scene="uid://5mra6e0o3rrb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
