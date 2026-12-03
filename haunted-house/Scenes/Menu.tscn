@@ -1,6 +1,7 @@
-[gd_scene format=3 uid="uid://80kum7h0hkss"]
+[gd_scene format=3 uid="uid://bsme6latv3rh7"]
 
 [ext_resource type="Texture2D" uid="uid://bbdf7hal04sp7" path="res://Art Assets/MenuLeftBehind.png" id="1_6pedr"]
+[ext_resource type="Script" uid="uid://cx661ho8xx4db" path="res://Scenes/menu.gd" id="1_ma218"]
 [ext_resource type="Texture2D" uid="uid://ds01o3hiv43ta" path="res://Art Assets/StartButton.png" id="2_syfuq"]
 [ext_resource type="Texture2D" uid="uid://dalxg1232qow0" path="res://Art Assets/QuitButton.png" id="3_s2c3o"]
 [ext_resource type="Texture2D" uid="uid://b3iqgn5l2ihh4" path="res://Art Assets/ControlButton.png" id="4_ma218"]
@@ -15,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ma218")
 
 [node name="Panel" type="Panel" parent="." unique_id=318670592]
 texture_filter = 1
@@ -65,3 +67,6 @@ theme_override_colors/icon_hover_pressed_color = Color(0.7254902, 0.6745098, 0.2
 icon = ExtResource("4_ma218")
 flat = true
 expand_icon = true
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

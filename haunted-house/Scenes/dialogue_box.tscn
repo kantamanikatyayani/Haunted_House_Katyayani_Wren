@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cq1pc3xedi0uk"]
 
-[ext_resource type="Script" uid="uid://c48a7nr25rn3s" path="res://Scenes/dialogue_box.gd" id="1_hygrc"]
+[ext_resource type="Script" uid="uid://c48a7nr25rn3s" path="res://scripts/dialogue_box.gd" id="1_hygrc"]
 
 [node name="DialogueBox" type="CanvasLayer" unique_id=465946439 groups=["dialogue_box"]]
 process_mode = 3
