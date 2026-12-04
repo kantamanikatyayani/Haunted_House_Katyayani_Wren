@@ -32,7 +32,9 @@ func get_input() -> void:
 		$AnimatedSprite2D.flip_h = true
 
 	else:
-		velocity.x = lerp(velocity.x, 0.0, deceleration)
+		velocity.x=lerp(velocity.x, 0.0, deceleration)
+
+
 	
 	if Input.is_action_pressed("S"):
 		velocity.y = lerp(velocity.y, speed, acceleration)
@@ -43,6 +45,12 @@ func get_input() -> void:
 		animated_sprite.play("walk")
 		
 	else:
-		velocity.y = lerp(velocity.y, 0.0, deceleration)
-		
+		velocity.y=lerp(velocity.y,0.0,deceleration)
+	
+	
+	if velocity.x == 0 and velocity.y == 0:
+		animated_sprite.play("idle")
+	
+	
+	
 	move_and_slide()

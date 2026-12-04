@@ -80,8 +80,8 @@ scale = Vector2(0.32812497, 0.32812497)
 texture = ExtResource("3_1bedt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=430591280]
-offset = Vector2(-5, -40)
-zoom = Vector2(4.5, 2.5)
+offset = Vector2(-5, -50)
+zoom = Vector2(2.5, 2.5)
 
 [node name="bathroom2D" type="Area2D" parent="." unique_id=119029087]
 
