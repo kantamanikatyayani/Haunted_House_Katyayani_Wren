@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://tf7k8kxth8uh" path="res://Art Assets/sink_furniture.png" id="2_a8uwc"]
 [ext_resource type="Texture2D" uid="uid://bjy1hfl3jv0m4" path="res://Art Assets/key.png" id="3_snc4n"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="4_snc4n"]
+[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_objv1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3mhq2"]
 texture = ExtResource("1_fgljo")
@@ -55,12 +56,6 @@ position = Vector2(-74, -49.000004)
 scale = Vector2(0.24500002, 0.24500002)
 texture = ExtResource("2_a8uwc")
 
-[node name="Key" type="Sprite2D" parent="." unique_id=2090039963]
-texture_filter = 1
-position = Vector2(40, -48)
-scale = Vector2(0.328125, 0.328125)
-texture = ExtResource("3_snc4n")
-
 [node name="back2bedroom" type="Area2D" parent="." unique_id=1980581105]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="back2bedroom" unique_id=1918768510]
@@ -72,6 +67,10 @@ position = Vector2(55, 11)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1370012974]
 zoom = Vector2(2.7, 2.7)
+
+[node name="key" parent="." unique_id=155424401 instance=ExtResource("5_objv1")]
+item_id = "key.png"
+item_texture = ExtResource("3_snc4n")
 
 [connection signal="area_shape_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_area_shape_entered"]
 [connection signal="body_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_body_entered"]

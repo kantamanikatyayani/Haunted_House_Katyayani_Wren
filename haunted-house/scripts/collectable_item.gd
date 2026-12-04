@@ -2,6 +2,8 @@
 extends Area2D
 
 @export var item_name: String = "Item"
+@export var item_id: String = "" # <-- Add this unique ID for saving across levels!
+
 @export var item_texture: Texture2D:
 	set(value):
 		item_texture = value
@@ -23,6 +25,11 @@ extends Area2D
 @export var enable_wiggle: bool = false
 
 func _ready():
+	# If this item was already collected in another room/visit, destroy it immediately
+	if item_id != "" and GlobalInventory.has_picked_up(item_id):
+		queue_free()
+		return
+
 	if item_texture and has_node("Sprite2D"):
 		$Sprite2D.texture = item_texture
 		
@@ -73,6 +80,13 @@ func _on_body_entered(body):
 	if body.name == "Player" or body.is_in_group("player"):
 		var inventory = get_tree().get_first_node_in_group("inventory_ui")
 		if inventory and inventory.add_item(item_texture, item_name):
+			
+			# --- ADD THESE TWO LINES TO SAVE ACROSS ROOMS ---
+			GlobalInventory.add_item({"name": item_name, "texture": item_texture})
+			if item_id != "":
+				GlobalInventory.mark_picked_up(item_id)
+			# -----------------------------------------------
+			
 			$Sprite2D.visible = false
 			if has_node("PointLight2D"):
 				$PointLight2D.visible = false
