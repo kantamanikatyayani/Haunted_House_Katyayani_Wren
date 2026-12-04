@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://ssq1pyuyakst" path="res://Art Assets/table_furniture.png" id="3_1bedt"]
 [ext_resource type="Texture2D" uid="uid://cols0vfug5m4h" path="res://Art Assets/porcelain_doll.png" id="4_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="6_5fxfa"]
+[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="6_jx6fm"]
+[ext_resource type="PackedScene" uid="uid://cwn8wqmb3rw87" path="res://canvas_layer.tscn" id="8_kmi0g"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o44b"]
 texture = ExtResource("1_nctj4")
@@ -77,11 +79,6 @@ position = Vector2(24, -94)
 scale = Vector2(0.32812497, 0.32812497)
 texture = ExtResource("3_1bedt")
 
-[node name="PorcelainDoll" type="Sprite2D" parent="." unique_id=1601925941]
-position = Vector2(-9, -81)
-scale = Vector2(0.21136361, 0.21136363)
-texture = ExtResource("4_5fxfa")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=430591280]
 offset = Vector2(-5, -40)
 zoom = Vector2(4.5, 2.5)
@@ -101,6 +98,14 @@ position = Vector2(86, 4)
 position = Vector2(121, 12)
 shape = SubResource("RectangleShape2D_8qx4f")
 
-[connection signal="body_entered" from="bathroom2D" to="." method="_on_bathroom_2d_body_entered"]
+[node name="PorcelainDoll2" parent="." unique_id=155424401 instance=ExtResource("6_jx6fm")]
+position = Vector2(-7, -80)
+scale = Vector2(0.3, 0.3)
+item_id = ""
+item_texture = ExtResource("4_5fxfa")
+
+[node name="CanvasLayer" parent="." unique_id=2099138923 instance=ExtResource("8_kmi0g")]
+
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="bathroom2D" to="." method="_on_bathroom_2d_body_entered"]
 [connection signal="body_entered" from="hallway2D" to="." method="_on_hallway_2d_body_entered"]

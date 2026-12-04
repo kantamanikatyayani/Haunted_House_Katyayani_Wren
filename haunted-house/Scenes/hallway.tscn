@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c3n8aa7rp0tln" path="res://scripts/hallway.gd" id="1_5dfa3"]
 [ext_resource type="Texture2D" uid="uid://b36d63ikr3bu6" path="res://Art Assets/TilesetHallway.png" id="1_dclmn"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="3_cd346"]
+[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="4_i6vy2"]
+[ext_resource type="Texture2D" uid="uid://b3dt5313e8j58" path="res://Inventory/ring.tres" id="5_3lkww"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eacex"]
 texture = ExtResource("1_dclmn")
@@ -103,6 +105,12 @@ position = Vector2(-171.75, -208)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen2D" unique_id=1410007508]
 position = Vector2(391.75, 0)
 shape = SubResource("RectangleShape2D_8qx4f")
+
+[node name="ring" parent="." unique_id=155424401 instance=ExtResource("4_i6vy2")]
+position = Vector2(99.00001, -22)
+scale = Vector2(0.3, 0.3)
+item_id = "ring.tres"
+item_texture = ExtResource("5_3lkww")
 
 [connection signal="body_entered" from="attic2D" to="." method="_on_attic_2d_body_entered"]
 [connection signal="body_entered" from="attic2D" to="." method="_on_area_2d_body_entered"]

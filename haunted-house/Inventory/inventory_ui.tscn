@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dlntapjx3nfd8" path="res://Inventory/inventory_ui.gd" id="1_o6avf"]
 
 [node name="InventoryUI" type="Control" unique_id=635330273 groups=["inventory_ui"]]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,6 +114,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 expand_mode = 1
 
+[node name="TimerLabel" type="Label" parent="." unique_id=528129675]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="PickupNotification" type="PanelContainer" parent="." unique_id=1197180738]
 layout_mode = 0
 offset_left = 136.0
@@ -132,3 +138,96 @@ stretch_mode = 5
 [node name="ItemLabel" type="Label" parent="PickupNotification/HBoxContainer" unique_id=1737571610]
 layout_mode = 2
 text = "Item Acquired!"
+
+[node name="WinScreen" type="Panel" parent="." unique_id=364861884]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="WinScreen" unique_id=1361712028]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 241.0
+offset_right = 593.0
+offset_bottom = 264.0
+text = "You Escaped!"
+
+[node name="Button" type="Button" parent="WinScreen" unique_id=1660252794]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 272.0
+offset_right = 622.0
+offset_bottom = 303.0
+text = "Main Menu
+"
+
+[node name="LoseScreen" type="Panel" parent="." unique_id=1911745987]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LoseScreen" unique_id=457031774]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 241.0
+offset_right = 593.0
+offset_bottom = 264.0
+text = "You Lost! Time ran out."
+
+[node name="Button" type="Button" parent="LoseScreen" unique_id=1560478876]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 272.0
+offset_right = 622.0
+offset_bottom = 303.0
+text = "Main Menu
+
+"
+
+[node name="TimeExpiredScreen" type="Panel" parent="." unique_id=1792419176]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 3.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="TimeExpiredScreen" unique_id=552705475]
+layout_mode = 0
+offset_left = 434.0
+offset_top = 179.0
+offset_right = 735.0
+offset_bottom = 202.0
+text = "Time's Up! You couldn't reach the gate!"
+
+[node name="Choice 1" type="Button" parent="TimeExpiredScreen" unique_id=1683880321]
+layout_mode = 0
+offset_left = 533.0
+offset_top = 238.0
+offset_right = 629.0
+offset_bottom = 269.0
+text = "Main Menu
+"
+
+[node name="Choice 2" type="Button" parent="TimeExpiredScreen" unique_id=380747908]
+layout_mode = 0
+offset_left = 519.0
+offset_top = 309.0
+offset_right = 623.0
+offset_bottom = 340.0
+text = "+30 Seconds"
+
+[connection signal="pressed" from="WinScreen/Button" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="LoseScreen/Button" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="TimeExpiredScreen/Choice 1" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="TimeExpiredScreen/Choice 2" to="." method="_on_add_time_button_pressed"]
