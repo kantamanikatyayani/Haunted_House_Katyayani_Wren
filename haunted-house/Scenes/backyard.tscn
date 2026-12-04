@@ -74,6 +74,9 @@ shape = SubResource("RectangleShape2D_ao67o")
 
 [node name="Player" parent="." unique_id=465855377 instance=ExtResource("3_oul5a")]
 position = Vector2(-182, -5)
+speed = null
+acceleration = null
+deceleration = null
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1078174505]
 position = Vector2(-167, -1)

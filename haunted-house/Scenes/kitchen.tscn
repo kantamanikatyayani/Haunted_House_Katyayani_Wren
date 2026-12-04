@@ -149,7 +149,7 @@ position = Vector2(137, 152)
 shape = SubResource("RectangleShape2D_cetdd")
 
 [node name="Player" parent="." unique_id=465855377 instance=ExtResource("6_jbuf1")]
-position = Vector2(-58, -14)
+position = Vector2(-42, 22)
 
 [node name="GoldenApple" parent="." unique_id=155424401 instance=ExtResource("7_o8uib")]
 position = Vector2(40, 153)
