@@ -49,7 +49,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lyvsy"]
-radius = 186.0672
+radius = 348.24274
 
 [node name="Enemy" type="Node2D" unique_id=661886996]
 script = ExtResource("1_po0sg")
@@ -66,7 +66,7 @@ script = ExtResource("9_jmwgi")
 [node name="Area2D" type="Area2D" parent="." unique_id=467371882]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1423550898]
-position = Vector2(79, 66)
+position = Vector2(89, 69)
 shape = SubResource("CircleShape2D_lyvsy")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
