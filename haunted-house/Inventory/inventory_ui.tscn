@@ -3,19 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://be36elcqfjgfh" path="res://Art Assets/inventory.png" id="1_inc1q"]
 [ext_resource type="Script" uid="uid://dlntapjx3nfd8" path="res://Inventory/inventory_ui.gd" id="1_o6avf"]
 
-[node name="InventoryUI" type="Control" unique_id=635330273 groups=["inventory_ui"]]
+[node name="InventoryUI" type="CanvasLayer" unique_id=1388779932 groups=["inventory_ui"]]
 process_mode = 3
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 script = ExtResource("1_o6avf")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=32206529]
 custom_minimum_size = Vector2(10, 10)
-layout_mode = 0
 offset_left = -14.0
 offset_top = -41.0
 offset_right = 357.0
@@ -115,12 +108,10 @@ offset_bottom = 40.0
 expand_mode = 1
 
 [node name="TimerLabel" type="Label" parent="." unique_id=528129675]
-layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="PickupNotification" type="PanelContainer" parent="." unique_id=1197180738]
-layout_mode = 0
 offset_left = 136.0
 offset_top = 152.0
 offset_right = 176.0
@@ -140,7 +131,6 @@ layout_mode = 2
 text = "Item Acquired!"
 
 [node name="WinScreen" type="Panel" parent="." unique_id=364861884]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -165,7 +155,6 @@ text = "Main Menu
 "
 
 [node name="LoseScreen" type="Panel" parent="." unique_id=1911745987]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -191,7 +180,6 @@ text = "Main Menu
 "
 
 [node name="TimeExpiredScreen" type="Panel" parent="." unique_id=1792419176]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

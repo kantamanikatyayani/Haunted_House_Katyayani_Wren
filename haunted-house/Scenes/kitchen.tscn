@@ -154,16 +154,8 @@ position = Vector2(-42, 22)
 [node name="GoldenApple" parent="." unique_id=155424401 instance=ExtResource("7_o8uib")]
 position = Vector2(40, 153)
 scale = Vector2(0.3, 0.3)
-item_name = "Item"
+item_id = ""
 item_texture = ExtResource("5_o8uib")
-enable_glow = false
-glow_color = Color(1, 0.85, 0.4, 1)
-glow_energy = 0.8
-pulse_glow = true
-enable_glint = false
-glint_interval = 4.0
-enable_bobbing = false
-enable_wiggle = false
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="backyard" to="." method="_on_backyard_body_entered"]
