@@ -88,19 +88,27 @@ func _on_game_won() -> void:
 	win_screen.visible = true
 
 func _on_time_expired_choice() -> void:
-	print("TIME EXPIRED SIGNAL RECEIVED!")
 	inventory_panel.visible = false
+	win_screen.visible = false
+	lose_screen.visible = false
 	time_expired_screen.visible = true
 
-# Added: Handler for when the +30 seconds extension expires without collecting all items
 func _on_game_lost() -> void:
-	print("GAME LOST SIGNAL RECEIVED!")
 	inventory_panel.visible = false
+	win_screen.visible = false
+	time_expired_screen.visible = false
 	lose_screen.visible = true
 
 # Connect your "+30 Seconds" Button's pressed() signal to this function:
 func _on_add_time_button_pressed() -> void:
-	time_expired_screen.visible = false
+	print("--- BUTTON CLICKED ---")
+	if time_expired_screen:
+		print("TimeExpiredScreen node found! Hiding now...")
+		time_expired_screen.visible = false
+	else:
+		print("ERROR: time_expired_screen is NULL!")
+	
+	get_tree().paused = false
 	GlobalInventory.add_extra_time(30.0)
 
 # Connect your "Main Menu" / "Start Over" Button's pressed() signal to this function:

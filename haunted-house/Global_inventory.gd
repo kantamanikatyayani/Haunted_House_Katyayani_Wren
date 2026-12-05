@@ -6,7 +6,7 @@ signal time_expired_choice
 signal game_lost
 
 const TOTAL_ITEMS_NEEDED: int = 6
-@export var time_limit: float = 120.0
+@export var time_limit: float = 5.0
 
 var time_remaining: float = 120.0
 var is_timer_running: bool = false
@@ -60,9 +60,9 @@ func add_item(item_data) -> void:
 func add_extra_time(seconds: float) -> void:
 	has_used_extra_time = true
 	time_remaining += seconds
-	is_game_over = false
-	is_timer_running = true
-	get_tree().paused = false
+	is_game_over = false       # Clear the game over lock so gameplay resumes
+	is_timer_running = true    # Ensure the countdown timer is active again
+	get_tree().paused = false  # Unpause the scene tree
 
 func has_picked_up(item_id: String) -> bool:
 	return item_id in picked_up_ids
