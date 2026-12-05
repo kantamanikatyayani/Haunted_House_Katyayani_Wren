@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dqciepp1cs8fx" path="res://Inventory/inventory_ui.tscn" id="1_v2lfg"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=2099138923]
+[node name="InventoryCanvasLayer" type="CanvasLayer" unique_id=2099138923]
 process_mode = 3
 
 [node name="InventoryUI" parent="." unique_id=635330273 instance=ExtResource("1_v2lfg")]

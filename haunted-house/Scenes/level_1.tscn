@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsrp21hr82vu7"]
 
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="1_lsmp6"]
-[ext_resource type="PackedScene" uid="uid://c4jfveksfub6j" path="res://Scenes/player.tscn" id="1_xrdnt"]
+[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="1_xrdnt"]
 [ext_resource type="Texture2D" uid="uid://cols0vfug5m4h" path="res://Art Assets/porcelain_doll.png" id="2_xrdnt"]
 [ext_resource type="Texture2D" uid="uid://bjy1hfl3jv0m4" path="res://Art Assets/key.png" id="3_wrinw"]
 [ext_resource type="Texture2D" uid="uid://4pj3cn5pmh5" path="res://Art Assets/golden_apple.png" id="4_chwpn"]
@@ -23,6 +23,7 @@ shape = SubResource("CircleShape2D_qi5v2")
 
 [node name="doll" parent="." unique_id=155424401 instance=ExtResource("1_lsmp6")]
 position = Vector2(39, 40)
+item_id = ""
 item_texture = ExtResource("2_xrdnt")
 enable_glow = true
 glow_color = Color(0.4392157, 0.70980394, 1, 1)
@@ -31,29 +32,34 @@ enable_bobbing = true
 
 [node name="key" parent="." unique_id=1678250540 instance=ExtResource("1_lsmp6")]
 position = Vector2(147, 32)
+item_id = ""
 item_texture = ExtResource("3_wrinw")
 enable_glint = true
 glint_interval = 4.5
 
 [node name="golden_apple" parent="." unique_id=842493507 instance=ExtResource("1_lsmp6")]
 position = Vector2(88, 29)
+item_id = ""
 item_texture = ExtResource("4_chwpn")
 enable_glow = true
 glow_energy = 0.9
 
 [node name="bagofcash" parent="." unique_id=997124824 instance=ExtResource("1_lsmp6")]
 position = Vector2(194, 17)
+item_id = ""
 item_texture = ExtResource("5_af3po")
 enable_glint = true
 glint_interval = 3.5
 
 [node name="chest" parent="." unique_id=1336565603 instance=ExtResource("1_lsmp6")]
 position = Vector2(251, 32)
+item_id = ""
 item_texture = ExtResource("6_uy8f0")
 enable_wiggle = true
 
 [node name="ring" parent="." unique_id=1886457794 instance=ExtResource("1_lsmp6")]
 position = Vector2(259, 102)
+item_id = ""
 item_texture = ExtResource("7_6r07y")
 enable_glow = true
 glow_color = Color(1, 0.6, 0.8, 1)
@@ -62,6 +68,7 @@ glint_interval = 3.0
 
 [node name="dress" parent="." unique_id=374687842 instance=ExtResource("1_lsmp6")]
 position = Vector2(94, 89)
+item_id = ""
 item_texture = ExtResource("9_wrinw")
 enable_glow = true
 glow_color = Color(0.7607843, 0.6, 1, 1)

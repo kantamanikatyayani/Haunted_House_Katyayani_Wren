@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cwn8wqmb3rw87" path="res://canvas_layer.tscn" id="5_fkybt"]
 [ext_resource type="Script" uid="uid://cy06ughufakqa" path="res://Inventory/health.gd" id="6_x3wgy"]
 [ext_resource type="PackedScene" uid="uid://c283ygocag1o8" path="res://Scenes/health_bar.tscn" id="7_3smsa"]
+[ext_resource type="PackedScene" uid="uid://dqciepp1cs8fx" path="res://Inventory/inventory_ui.tscn" id="8_8erm5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
 atlas = ExtResource("1_6t5aa")
@@ -167,6 +168,8 @@ script = ExtResource("1_fkybt")
 
 [node name="CanvasLayer" parent="." unique_id=2099138923 instance=ExtResource("5_fkybt")]
 
+[node name="HealthBar" parent="CanvasLayer" unique_id=1389917370 instance=ExtResource("7_3smsa")]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=605351111]
 texture_filter = 1
 position = Vector2(-3.0000005, 4.500001)
@@ -184,6 +187,4 @@ shape = SubResource("RectangleShape2D_lyvsy")
 script = ExtResource("6_x3wgy")
 metadata/_custom_type_script = "uid://cy06ughufakqa"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=780175743]
-
-[node name="HealthBar" parent="CanvasLayer" unique_id=1389917370 instance=ExtResource("7_3smsa")]
+[node name="InventoryUI" parent="." unique_id=1388779932 instance=ExtResource("8_8erm5")]

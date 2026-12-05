@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 
 @onready var inventory_panel = $TextureRect # Your inventory grid panel
 @onready var slots = $TextureRect/GridContainer.get_children()

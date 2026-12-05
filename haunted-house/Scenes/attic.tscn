@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://4j1axlp32oug" path="res://Art Assets/attic_boxes.png" id="4_6iy6b"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_5otn0"]
 [ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="6_k5kns"]
-[ext_resource type="Texture2D" uid="uid://c8on8eesugbnn" path="res://Art Assets/bag_of_cash.png" id="7_k5kns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6135n"]
 texture = ExtResource("1_u3w0m")
@@ -79,11 +78,6 @@ position = Vector2(-31, -111)
 scale = Vector2(0.3, 0.3)
 item_id = "dress.png"
 item_texture = ExtResource("6_k5kns")
-
-[node name="bag of cash" parent="." unique_id=1954709571 instance=ExtResource("5_5otn0")]
-scale = Vector2(0.3, 0.3)
-item_id = "bag_of_cash.png"
-item_texture = ExtResource("7_k5kns")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]

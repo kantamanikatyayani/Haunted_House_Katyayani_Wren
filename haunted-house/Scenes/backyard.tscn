@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://b047qfc5oql0m" path="res://Art Assets/backyard.png" id="1_ao67o"]
 [ext_resource type="Script" uid="uid://btcdi0s2vu54f" path="res://Scenes/backyard.gd" id="1_s3ou5"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="3_oul5a"]
+[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="4_yqywc"]
+[ext_resource type="Texture2D" uid="uid://c8on8eesugbnn" path="res://Art Assets/bag_of_cash.png" id="5_depj7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s3ou5"]
 texture = ExtResource("1_ao67o")
@@ -82,5 +84,11 @@ deceleration = null
 position = Vector2(-167, -1)
 offset = Vector2(150, -20)
 zoom = Vector2(3, 3)
+
+[node name="bagofcash" parent="." unique_id=155424401 instance=ExtResource("4_yqywc")]
+position = Vector2(-19, -73)
+scale = Vector2(0.3, 0.3)
+item_id = "bag_of_cash.png"
+item_texture = ExtResource("5_depj7")
 
 [connection signal="body_entered" from="back2kitchen" to="." method="_on_back_2_kitchen_body_entered"]
