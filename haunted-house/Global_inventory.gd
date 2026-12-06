@@ -6,7 +6,7 @@ signal time_expired_choice
 signal game_lost
 
 const TOTAL_ITEMS_NEEDED: int = 6
-@export var time_limit: float = 5.0
+@export var time_limit: float = 120.0
 
 var time_remaining: float = 120.0
 var is_timer_running: bool = false

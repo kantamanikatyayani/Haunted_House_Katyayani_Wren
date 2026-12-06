@@ -1,6 +1,35 @@
-extends Node2D
+extends CharacterBody2D
+
+@export var speed = 1000
+var player_chase = false
+var player = null
+@export var acceleration: float = 0.05
+@export var deceleration: float = 0.08
+@onready var animated_sprite = $enemyghost
+
+func _physics_process(delta):
+	if player_chase:
+		position += (player.position - position)/speed
+		animated_sprite.play("normal")
 
 
-func _on_area_2d_body_entered(body) -> void:
-	if body is Player:
-		h
+func _on_detection_area_body_entered(body):
+	player = body
+	player_chase = true
+	
+	if (player.position.x - position.x) < 0:
+		$enemyghost.flip_h = false
+			
+	else:
+		$enemyghost.flip_h = true
+	
+
+func _on_detection_area_body_exited(body):
+	player = null
+	player_chase = false
+	
+func _on_health_health_depleted(diff: int) -> void:
+	queue_free()
+	
+	
+	
