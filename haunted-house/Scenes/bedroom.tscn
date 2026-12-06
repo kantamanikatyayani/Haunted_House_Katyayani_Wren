@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cols0vfug5m4h" path="res://Art Assets/porcelain_doll.png" id="4_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="6_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="6_jx6fm"]
+[ext_resource type="AudioStream" uid="uid://85o102hnmwnp" path="res://doll-voice-creepy-laugh-.mp3" id="8_kmi0g"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o44b"]
 texture = ExtResource("1_nctj4")
@@ -100,8 +101,12 @@ shape = SubResource("RectangleShape2D_8qx4f")
 [node name="PorcelainDoll2" parent="." unique_id=155424401 instance=ExtResource("6_jx6fm")]
 position = Vector2(-7, -80)
 scale = Vector2(0.3, 0.3)
-item_id = ""
+item_id = "porcelain_doll.png"
 item_texture = ExtResource("4_5fxfa")
+pickup_sound = ExtResource("8_kmi0g")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=828890928]
+color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_bathroom_2d_body_entered"]
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_area_2d_body_entered"]

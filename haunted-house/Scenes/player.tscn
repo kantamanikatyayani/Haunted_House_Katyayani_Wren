@@ -5,7 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://cu7frjt2ul7pe" path="res://Art Assets/Player_Run-Sheet.png" id="2_vgqql"]
 [ext_resource type="Texture2D" uid="uid://c73w8bbv02p8q" path="res://Art Assets/Player_Walk-Sheet.png" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://cy06ughufakqa" path="res://Inventory/health.gd" id="6_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://cdaa8275w7gwc" path="res://Art Assets/circlelight.webp" id="7_3smsa"]
 [ext_resource type="PackedScene" uid="uid://dqciepp1cs8fx" path="res://Inventory/inventory_ui.tscn" id="8_8erm5"]
+[ext_resource type="AudioStream" uid="uid://dmk38mcefh3fj" path="res://clockhorrorsound.mp3" id="8_f1ek2"]
+[ext_resource type="AudioStream" uid="uid://cu2h4jsdnfik3" path="res://flashlight-clicking-on.mp3" id="9_f1ek2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
 atlas = ExtResource("1_6t5aa")
@@ -182,3 +185,15 @@ script = ExtResource("6_x3wgy")
 metadata/_custom_type_script = "uid://cy06ughufakqa"
 
 [node name="InventoryUI" parent="." unique_id=1388779932 instance=ExtResource("8_8erm5")]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=681272843]
+color = Color(0.9580783, 0.9625711, 0.9808449, 1)
+energy = 2.0
+texture = ExtResource("7_3smsa")
+texture_scale = 0.1
+
+[node name="PanicAudio" type="AudioStreamPlayer2D" parent="." unique_id=594463469]
+stream = ExtResource("8_f1ek2")
+
+[node name="SmackAudio" type="AudioStreamPlayer2D" parent="." unique_id=627464786]
+stream = ExtResource("9_f1ek2")

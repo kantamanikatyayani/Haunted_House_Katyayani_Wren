@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7ph6jnmmrk6i"]
 
 [ext_resource type="Script" uid="uid://dg1fkb3k5xj1b" path="res://chest.gd" id="1_dq33m"]
+[ext_resource type="AudioStream" uid="uid://fw81r2hp6btt" path="res://chest-opening.mp3" id="2_25pds"]
 [ext_resource type="Texture2D" uid="uid://bwewvdy2okoai" path="res://Art Assets/chest1.png" id="2_j6qf6"]
 [ext_resource type="Texture2D" uid="uid://ncjk53npnvh5" path="res://Art Assets/chest2.png" id="3_25pds"]
 [ext_resource type="Texture2D" uid="uid://qvulrjjshlj2" path="res://Art Assets/chest3.png" id="4_uovm1"]
@@ -35,6 +36,7 @@ animations = [{
 
 [node name="Chest" type="Area2D" unique_id=1206934338]
 script = ExtResource("1_dq33m")
+open_sound = ExtResource("2_25pds")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1460860086]
 sprite_frames = SubResource("SpriteFrames_ix6a0")
@@ -45,6 +47,7 @@ position = Vector2(-1, 4)
 shape = SubResource("RectangleShape2D_qi5v2")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=62812700]
+stream = ExtResource("2_25pds")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

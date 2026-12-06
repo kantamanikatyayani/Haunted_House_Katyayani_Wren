@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bjy1hfl3jv0m4" path="res://Art Assets/key.png" id="3_snc4n"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="4_snc4n"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_objv1"]
+[ext_resource type="AudioStream" uid="uid://q1vkidj4ke3i" path="res://picking-up-keys.mp3" id="7_ig7h1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3mhq2"]
 texture = ExtResource("1_fgljo")
@@ -71,6 +72,10 @@ zoom = Vector2(2.7, 2.7)
 [node name="key" parent="." unique_id=155424401 instance=ExtResource("5_objv1")]
 item_id = "key.png"
 item_texture = ExtResource("3_snc4n")
+pickup_sound = ExtResource("7_ig7h1")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1444272660]
+color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 
 [connection signal="area_shape_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_area_shape_entered"]
 [connection signal="body_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_body_entered"]

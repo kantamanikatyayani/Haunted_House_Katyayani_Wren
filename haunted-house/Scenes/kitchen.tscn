@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://4pj3cn5pmh5" path="res://Art Assets/golden_apple.png" id="5_o8uib"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="6_jbuf1"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="7_o8uib"]
+[ext_resource type="AudioStream" uid="uid://bc1retel8irrr" path="res://mystical-chime.mp3" id="9_kr0tx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_23qos"]
 texture = ExtResource("1_7u47w")
@@ -154,8 +155,12 @@ position = Vector2(-42, 22)
 [node name="GoldenApple" parent="." unique_id=155424401 instance=ExtResource("7_o8uib")]
 position = Vector2(40, 153)
 scale = Vector2(0.3, 0.3)
-item_id = ""
+item_id = "golden_apple.png"
 item_texture = ExtResource("5_o8uib")
+pickup_sound = ExtResource("9_kr0tx")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=529881524]
+color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="backyard" to="." method="_on_backyard_body_entered"]
