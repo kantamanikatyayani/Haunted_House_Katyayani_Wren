@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://4j1axlp32oug" path="res://Art Assets/attic_boxes.png" id="4_6iy6b"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_5otn0"]
 [ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="6_k5kns"]
+[ext_resource type="AudioStream" uid="uid://dnxwcq7hv60yx" path="res://cloth-rustle.mp3" id="7_k5kns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6135n"]
 texture = ExtResource("1_u3w0m")
@@ -78,6 +79,10 @@ position = Vector2(-31, -111)
 scale = Vector2(0.3, 0.3)
 item_id = "dress.png"
 item_texture = ExtResource("6_k5kns")
+pickup_sound = ExtResource("7_k5kns")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1564822340]
+color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]

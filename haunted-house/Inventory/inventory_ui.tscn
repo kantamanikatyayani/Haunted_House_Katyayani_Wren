@@ -2,10 +2,41 @@
 
 [ext_resource type="Texture2D" uid="uid://be36elcqfjgfh" path="res://Art Assets/inventory.png" id="1_inc1q"]
 [ext_resource type="Script" uid="uid://dlntapjx3nfd8" path="res://Inventory/inventory_ui.gd" id="1_o6avf"]
+[ext_resource type="Shader" uid="uid://cug845ljf5w0a" path="res://Inventory/inventory_ui.gdshader" id="2_6gduq"]
+[ext_resource type="Shader" uid="uid://bfvfcbo2q6gdo" path="res://Inventory/uipolishfortimer.gdshader" id="2_jhqvo"]
+[ext_resource type="Script" uid="uid://bg5pjqmw5di88" path="res://Inventory/vignettepulse.gd" id="4_n0pvb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n0pvb"]
+shader = ExtResource("2_jhqvo")
+shader_parameter/vignette_intensity = 0.6
+shader_parameter/vignette_opacity = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qi5v2"]
+shader = ExtResource("2_6gduq")
+shader_parameter/vignette_intensity = 0.6
+shader_parameter/vignette_opacity = 0.7
 
 [node name="InventoryUI" type="CanvasLayer" unique_id=1388779932 groups=["inventory_ui"]]
 process_mode = 3
 script = ExtResource("1_o6avf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1993625919]
+material = SubResource("ShaderMaterial_n0pvb")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_n0pvb")
+
+[node name="background" type="ColorRect" parent="." unique_id=583928938]
+material = SubResource("ShaderMaterial_qi5v2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=32206529]
 custom_minimum_size = Vector2(10, 10)

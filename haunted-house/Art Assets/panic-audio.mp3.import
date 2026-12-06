@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://byuym7qgrq8yu"
+path="res://.godot/imported/panic-audio.mp3-7bf6ea891c4a0b0b2b1e79403c728c59.mp3str"
+
+[deps]
+
+source_file="res://Art Assets/panic-audio.mp3"
+dest_files=["res://.godot/imported/panic-audio.mp3-7bf6ea891c4a0b0b2b1e79403c728c59.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
