@@ -2,7 +2,7 @@ extends Control
 
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/enterance.tscn")
+	get_tree().change_scene_to_file("res://Scenes/levels/enterance.tscn")
 	
 	
 

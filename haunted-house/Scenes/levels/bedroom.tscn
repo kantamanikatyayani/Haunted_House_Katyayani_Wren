@@ -1,12 +1,13 @@
 [gd_scene format=4 uid="uid://ctqt1lui2ei3l"]
 
-[ext_resource type="Script" uid="uid://de7hok7uy6yym" path="res://Scenes/bedroom.gd" id="1_1bedt"]
+[ext_resource type="Script" uid="uid://de7hok7uy6yym" path="res://scripts/bedroom.gd" id="1_1bedt"]
 [ext_resource type="Texture2D" uid="uid://djmm2p7ar1y1x" path="res://Art Assets/Bedroom.png" id="1_nctj4"]
 [ext_resource type="Texture2D" uid="uid://d3f8iuitqnwar" path="res://Art Assets/bed_furniture.png" id="2_7bxbb"]
 [ext_resource type="Texture2D" uid="uid://ssq1pyuyakst" path="res://Art Assets/table_furniture.png" id="3_1bedt"]
 [ext_resource type="Texture2D" uid="uid://cols0vfug5m4h" path="res://Art Assets/porcelain_doll.png" id="4_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="6_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="6_jx6fm"]
+[ext_resource type="AudioStream" uid="uid://blkr7d1xcqims" path="res://audio Assets/wr-sound-library-forest-wind-ambiance-sound-no-copyright-infinite-567931.mp3" id="8_ec37b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o44b"]
 texture = ExtResource("1_nctj4")
@@ -102,6 +103,10 @@ position = Vector2(-7, -80)
 scale = Vector2(0.3, 0.3)
 item_id = ""
 item_texture = ExtResource("4_5fxfa")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1634828008]
+stream = ExtResource("8_ec37b")
+autoplay = true
 
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_bathroom_2d_body_entered"]
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_area_2d_body_entered"]

@@ -1,14 +1,15 @@
 [gd_scene format=4 uid="uid://bbwddlwg6cdr7"]
 
-[ext_resource type="Script" uid="uid://cuhmdigd1o6gc" path="res://scripts/attic.gd" id="1_du603"]
-[ext_resource type="Texture2D" uid="uid://b8m5y5ky0iht6" path="res://Art Assets/attic.png" id="1_u3w0m"]
-[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="3_6iy6b"]
-[ext_resource type="Texture2D" uid="uid://4j1axlp32oug" path="res://Art Assets/attic_boxes.png" id="4_6iy6b"]
-[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_5otn0"]
-[ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="6_k5kns"]
+[ext_resource type="Script" uid="uid://cuhmdigd1o6gc" path="res://scripts/attic.gd" id="1_8qh1u"]
+[ext_resource type="Texture2D" uid="uid://b8m5y5ky0iht6" path="res://Art Assets/attic.png" id="2_vpe6d"]
+[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="3_k0mst"]
+[ext_resource type="Texture2D" uid="uid://4j1axlp32oug" path="res://Art Assets/attic_boxes.png" id="4_sue0y"]
+[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_3r6o7"]
+[ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="6_nax6m"]
+[ext_resource type="AudioStream" uid="uid://blkr7d1xcqims" path="res://audio Assets/wr-sound-library-forest-wind-ambiance-sound-no-copyright-infinite-567931.mp3" id="7_vpe6d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6135n"]
-texture = ExtResource("1_u3w0m")
+texture = ExtResource("2_vpe6d")
 0:1/0 = 0
 2:1/0 = 0
 8:1/0 = 0
@@ -36,7 +37,7 @@ sources/0 = SubResource("TileSetAtlasSource_6135n")
 size = Vector2(48, 16)
 
 [node name="Attic" type="Node2D" unique_id=1689046341]
-script = ExtResource("1_du603")
+script = ExtResource("1_8qh1u")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=142251015]
 texture_filter = 1
@@ -62,7 +63,7 @@ tile_set = SubResource("TileSet_nctj4")
 position = Vector2(40, 72)
 shape = SubResource("RectangleShape2D_kdjse")
 
-[node name="Player" parent="." unique_id=465855377 instance=ExtResource("3_6iy6b")]
+[node name="Player" parent="." unique_id=465855377 instance=ExtResource("3_k0mst")]
 position = Vector2(40, 24)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2058772225]
@@ -71,13 +72,17 @@ zoom = Vector2(2, 2)
 
 [node name="AtticBoxes" type="Sprite2D" parent="." unique_id=1614628180]
 position = Vector2(108, -32)
-texture = ExtResource("4_6iy6b")
+texture = ExtResource("4_sue0y")
 
-[node name="dress" parent="." unique_id=155424401 instance=ExtResource("5_5otn0")]
+[node name="dress" parent="." unique_id=155424401 instance=ExtResource("5_3r6o7")]
 position = Vector2(-31, -111)
 scale = Vector2(0.3, 0.3)
 item_id = "dress.png"
-item_texture = ExtResource("6_k5kns")
+item_texture = ExtResource("6_nax6m")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2108680672]
+stream = ExtResource("7_vpe6d")
+autoplay = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]
