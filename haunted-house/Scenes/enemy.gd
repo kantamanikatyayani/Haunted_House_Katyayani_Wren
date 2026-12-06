@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
-@export var speed = 1000
+func _on_health_health_depleted(diff: int) -> void:
+	queue_free()
+
+@export var speed = 500
 var player_chase = false
 var player = null
 @export var acceleration: float = 0.05
@@ -27,9 +30,4 @@ func _on_detection_area_body_entered(body):
 func _on_detection_area_body_exited(body):
 	player = null
 	player_chase = false
-	
-func _on_health_health_depleted(diff: int) -> void:
-	queue_free()
-	
-	
 	

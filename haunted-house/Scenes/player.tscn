@@ -170,6 +170,7 @@ size = Vector2(163.96875, 104.03125)
 size = Vector2(13.875, 36.125)
 
 [node name="Player" type="CharacterBody2D" unique_id=465855377]
+collision_mask = 255
 script = ExtResource("1_fkybt")
 
 [node name="Health" type="Node" parent="." unique_id=862891923]
@@ -194,16 +195,21 @@ shape = SubResource("RectangleShape2D_lyvsy")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1561310250 node_paths=PackedStringArray("health")]
 collision_layer = 0
+collision_mask = 2
 script = ExtResource("5_3smsa")
 health = NodePath("../Health")
 metadata/_custom_type_script = "uid://bseu7sr8b0wt4"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1001945744]
+light_mask = 4
+visibility_layer = 0
 position = Vector2(-1, -7)
 shape = SubResource("RectangleShape2D_8erm5")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1416592416]
 light_mask = 0
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("8_f1ek2")
 damage = 5
 metadata/_custom_type_script = "uid://cbwrsb381wjqr"
