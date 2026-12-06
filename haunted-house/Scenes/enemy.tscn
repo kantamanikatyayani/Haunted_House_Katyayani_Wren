@@ -55,17 +55,17 @@ animations = [{
 size = Vector2(37.077293, 53.433044)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qx4f"]
-radius = 106.0
+radius = 57.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ta2yt"]
 size = Vector2(37.077293, 53.433044)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lyvsy"]
-radius = 41.0
+radius = 42.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=510813799]
-collision_layer = 2
-collision_mask = 255
+collision_layer = 256
+collision_mask = 256
 script = ExtResource("1_po0sg")
 
 [node name="enemyghost" type="AnimatedSprite2D" parent="." unique_id=1124438369]
@@ -73,15 +73,15 @@ texture_filter = 1
 position = Vector2(83.9375, 73.839775)
 scale = Vector2(0.4042969, 0.3699929)
 sprite_frames = SubResource("SpriteFrames_qi5v2")
-animation = &"normal"
+animation = &"fading"
 autoplay = "normal"
+frame = 2
+frame_progress = 0.15460163
 script = ExtResource("9_jmwgi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=51489824]
-light_mask = 0
-visibility_layer = 0
 position = Vector2(84, 74)
-scale = Vector2(0.40429688, 0.3699929)
+scale = Vector2(0.40429685, 0.3699929)
 shape = SubResource("RectangleShape2D_lyvsy")
 
 [node name="Health" type="Node" parent="." unique_id=611352837]
@@ -99,7 +99,7 @@ metadata/_custom_type_script = "uid://cbwrsb381wjqr"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1051531549]
 light_mask = 0
 visibility_layer = 2
-position = Vector2(83, 72)
+position = Vector2(86, 71)
 shape = SubResource("CircleShape2D_8qx4f")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1641834735 node_paths=PackedStringArray("health")]
@@ -117,9 +117,11 @@ position = Vector2(83, 75)
 shape = SubResource("RectangleShape2D_ta2yt")
 
 [node name="detection area" type="Area2D" parent="." unique_id=610046599]
+collision_layer = 0
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detection area" unique_id=1122378147]
-position = Vector2(86, 74)
+position = Vector2(86, 71)
 shape = SubResource("CircleShape2D_lyvsy")
 
 [connection signal="health_depleted" from="Health" to="." method="_on_health_health_depleted"]
