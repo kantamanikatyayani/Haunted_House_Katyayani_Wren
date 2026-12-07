@@ -1,19 +1,1 @@
-[gd_scene format=3 uid="uid://c283ygocag1o8"]
-
-[sub_resource type="Theme" id="Theme_8uh7m"]
-
 [node name="HealthBar" type="Control" unique_id=1389917370]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1647764566]
-layout_mode = 0
-offset_left = 1047.0
-offset_top = 22.0
-offset_right = 1110.1482
-offset_bottom = 77.0
-theme = SubResource("Theme_8uh7m")

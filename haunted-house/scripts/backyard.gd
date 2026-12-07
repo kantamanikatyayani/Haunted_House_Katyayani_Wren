@@ -4,4 +4,4 @@ extends Node2D
 
 func _on_back_2_kitchen_body_entered(body) -> void:
 	if body is Player:
-		get_tree().change_scene_to_file("res://Scenes/levels/kitchen.tscn")
+		get_tree().change_scene_to_file("res://Scenes/kitchen.tscn")

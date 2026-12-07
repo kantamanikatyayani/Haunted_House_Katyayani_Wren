@@ -55,18 +55,19 @@ animations = [{
 size = Vector2(37.077293, 53.433044)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qx4f"]
-radius = 33.0
+radius = 53.037724
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta2yt"]
-size = Vector2(37.077293, 53.433044)
+[sub_resource type="CircleShape2D" id="CircleShape2D_1f85j"]
+radius = 78.00641
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lyvsy"]
-radius = 59.0
+radius = 39.012817
 
 [node name="Enemy" type="CharacterBody2D" unique_id=510813799]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_po0sg")
+speed = 300
 
 [node name="enemyghost" type="AnimatedSprite2D" parent="." unique_id=1124438369]
 texture_filter = 1
@@ -109,10 +110,8 @@ script = ExtResource("13_ta2yt")
 health = NodePath("../Health")
 metadata/_custom_type_script = "uid://bseu7sr8b0wt4"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1189871775]
-light_mask = 4
-visibility_layer = 0
-shape = SubResource("RectangleShape2D_ta2yt")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=352693980]
+shape = SubResource("CircleShape2D_1f85j")
 
 [node name="detection area" type="Area2D" parent="." unique_id=610046599]
 
@@ -120,6 +119,6 @@ shape = SubResource("RectangleShape2D_ta2yt")
 shape = SubResource("CircleShape2D_lyvsy")
 
 [connection signal="health_depleted" from="Health" to="." method="_on_health_health_depleted"]
-[connection signal="body_entered" from="detection area" to="." method="_on_follow_area_body_entered"]
 [connection signal="body_entered" from="detection area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_entered" from="detection area" to="." method="_on_follow_area_body_entered"]
 [connection signal="body_exited" from="detection area" to="." method="_on_detection_area_body_exited"]
