@@ -24,9 +24,6 @@ func get_max_health() -> int:
 	return max_health
 	
 func set_health(value:int):
-	if value < health:
-		return
-	
 	var clamped_value = clampi(value, 0, max_health)
 	
 	if clamped_value != health:
@@ -34,8 +31,8 @@ func set_health(value:int):
 		health = value
 		health_changed.emit(difference)
 		
-		if health == 0:
-			health_depleted.emit()
+	if health <= 0:
+		health_depleted.emit(health)
 	
 func get_health():
 	return health

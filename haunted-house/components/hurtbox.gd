@@ -10,6 +10,8 @@ func _ready():
 	
 	
 func _on_area_entered(hitbox : HitBox) -> void:
+	print("function")
 	if hitbox != null:
-		health.health -= hitbox.damage
+		health.health = health.health - hitbox.damage
 		recieved_damage.emit(hitbox.damage)
+		print("inside")
