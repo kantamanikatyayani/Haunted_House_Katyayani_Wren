@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="4_snc4n"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_objv1"]
 [ext_resource type="AudioStream" uid="uid://q1vkidj4ke3i" path="res://picking-up-keys.mp3" id="7_ig7h1"]
+[ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="8_xparh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3mhq2"]
 texture = ExtResource("1_fgljo")
@@ -49,7 +50,7 @@ tile_set = SubResource("TileSet_lyvsy")
 [node name="collision barriers" type="TileMapLayer" parent="TileMap" unique_id=1412557382]
 visible = false
 use_parent_material = true
-tile_map_data = PackedByteArray("AAD5//n/AAAEAAEAAAD5//r/AAAEAAEAAAD5//v/AAAEAAEAAAD5//z/AAAEAAEAAAD5//3/AAAEAAEAAAD5//7/AAAEAAEAAAD5////AAAEAAEAAAD5/wAAAAAEAAEAAAD5/wEAAAAEAAEAAAD5/wIAAAAEAAEAAAD5/wMAAAAEAAEAAAD5/wQAAAAEAAEAAAD5/wUAAAAEAAEAAAD6/wUAAAAEAAEAAAD7/wUAAAAEAAEAAAD8/wUAAAAEAAEAAAD9/wUAAAAEAAEAAAD+/wUAAAAEAAEAAAD//wUAAAAEAAEAAAAAAAUAAAAEAAEAAAABAAUAAAAEAAEAAAACAAUAAAAEAAEAAAADAAUAAAAEAAEAAAADAAMAAAAEAAEAAAADAAQAAAAEAAEAAAADAP3/AAAEAAEAAAADAPz/AAAEAAEAAAADAPv/AAAEAAEAAAADAPr/AAAEAAEAAAADAPn/AAAEAAEAAAACAPn/AAAEAAEAAAABAPn/AAAEAAEAAAAAAPn/AAAEAAEAAAD///n/AAAEAAEAAAD+//n/AAAEAAEAAAD9//n/AAAEAAEAAAD8//n/AAAEAAEAAAD7//n/AAAEAAEAAAD6//n/AAAEAAEAAAAFAP//AAAEAAEAAAAFAAAAAAAEAAEAAAAFAAEAAAAEAAEAAAAFAAIAAAAEAAEAAAAFAAMAAAAEAAEAAAAEAAMAAAAEAAEAAAA=")
+tile_map_data = PackedByteArray("AAD5//n/AAAEAAEAAAD5//r/AAAEAAEAAAD5//v/AAAEAAEAAAD5//z/AAAEAAEAAAD5//3/AAAEAAEAAAD5//7/AAAEAAEAAAD5////AAAEAAEAAAD5/wAAAAAEAAEAAAD5/wEAAAAEAAEAAAD5/wIAAAAEAAEAAAD5/wMAAAAEAAEAAAD5/wQAAAAEAAEAAAD5/wUAAAAEAAEAAAD6/wUAAAAEAAEAAAD7/wUAAAAEAAEAAAD8/wUAAAAEAAEAAAD9/wUAAAAEAAEAAAD+/wUAAAAEAAEAAAD//wUAAAAEAAEAAAAAAAUAAAAEAAEAAAABAAUAAAAEAAEAAAACAAUAAAAEAAEAAAADAAUAAAAEAAEAAAADAAMAAAAEAAEAAAADAAQAAAAEAAEAAAADAP3/AAAEAAEAAAADAPz/AAAEAAEAAAADAPv/AAAEAAEAAAADAPr/AAAEAAEAAAADAPn/AAAEAAEAAAACAPn/AAAEAAEAAAABAPn/AAAEAAEAAAAAAPn/AAAEAAEAAAD///n/AAAEAAEAAAD+//n/AAAEAAEAAAD9//n/AAAEAAEAAAD8//n/AAAEAAEAAAD7//n/AAAEAAEAAAD6//n/AAAEAAEAAAAFAP//AAAEAAEAAAAFAAAAAAAEAAEAAAAFAAEAAAAEAAEAAAAFAAIAAAAEAAEAAAAFAAMAAAAEAAEAAAAEAAMAAAAEAAEAAAAEAP7/AAAEAAEAAAAEAP//AAAEAAEAAAA=")
 tile_set = SubResource("TileSet_lyvsy")
 
 [node name="SinkFurniture" type="Sprite2D" parent="." unique_id=964218642]
@@ -76,6 +77,12 @@ pickup_sound = ExtResource("7_ig7h1")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1444272660]
 color = Color(0.101960786, 0.101960786, 0.18039216, 1)
+
+[node name="Lore_Note" parent="." unique_id=1520036384 instance=ExtResource("8_xparh")]
+position = Vector2(-48, 72)
+note_title = "Rusty Tooth"
+item_to_find = "Key"
+note_text = "Grab the key before the drain starts breathing—something wet is tapping on the tiles from the other side of the mirror."
 
 [connection signal="area_shape_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_area_shape_entered"]
 [connection signal="body_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_body_entered"]

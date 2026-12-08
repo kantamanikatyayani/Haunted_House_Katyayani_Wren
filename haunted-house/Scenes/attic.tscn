@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_5otn0"]
 [ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="6_k5kns"]
 [ext_resource type="AudioStream" uid="uid://dnxwcq7hv60yx" path="res://cloth-rustle.mp3" id="7_k5kns"]
+[ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="8_1wc4k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6135n"]
 texture = ExtResource("1_u3w0m")
@@ -83,6 +84,12 @@ pickup_sound = ExtResource("7_k5kns")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1564822340]
 color = Color(0.101960786, 0.101960786, 0.18039216, 1)
+
+[node name="Lore_Note" parent="." unique_id=1520036384 instance=ExtResource("8_1wc4k")]
+position = Vector2(-16, -23)
+note_title = "Lace Hem"
+item_to_find = "Dress"
+note_text = "Locate the dress up here before it starts swaying on its own—it was stitched for someone who never left the rafters."
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="6_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="6_jx6fm"]
 [ext_resource type="AudioStream" uid="uid://85o102hnmwnp" path="res://doll-voice-creepy-laugh-.mp3" id="8_kmi0g"]
+[ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="9_2id1l"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o44b"]
 texture = ExtResource("1_nctj4")
@@ -107,6 +108,12 @@ pickup_sound = ExtResource("8_kmi0g")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=828890928]
 color = Color(0.101960786, 0.101960786, 0.18039216, 1)
+
+[node name="Lore_Note" parent="." unique_id=1520036384 instance=ExtResource("9_2id1l")]
+position = Vector2(73, -28)
+note_title = "Porcelain Gaze"
+item_to_find = "Doll"
+note_text = "Find the doll and keep your eyes on its face—every time you blink, it sits a little closer to the foot of the bed."
 
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_bathroom_2d_body_entered"]
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_area_2d_body_entered"]
