@@ -36,7 +36,6 @@ animations = [{
 
 [node name="Chest" type="Area2D" unique_id=1206934338]
 script = ExtResource("1_dq33m")
-open_sound = ExtResource("2_25pds")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1460860086]
 sprite_frames = SubResource("SpriteFrames_ix6a0")
@@ -48,6 +47,14 @@ shape = SubResource("RectangleShape2D_qi5v2")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=62812700]
 stream = ExtResource("2_25pds")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=471335967]
+offset_left = -13.0
+offset_top = 13.0
+offset_right = 89.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 5
+text = "Press [Space]"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
