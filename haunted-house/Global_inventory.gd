@@ -27,7 +27,7 @@ func start_timer_on_movement() -> void:
 		is_timer_running = true
 
 func _process(delta: float) -> void:
-	if not is_timer_running or is_game_over:
+	if get_tree().paused or not is_timer_running or is_game_over:
 		return
 		
 	time_remaining -= delta
