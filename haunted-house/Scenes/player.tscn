@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ccm3ijmgphht2" path="res://Art Assets/Player_Idle-Sheet.png" id="1_6t5aa"]
 [ext_resource type="Script" uid="uid://cj1utogtf1q6u" path="res://scripts/player (2).gd" id="1_fkybt"]
+[ext_resource type="PackedScene" uid="uid://2n3itne3j5fj" path="res://Scenes/healthbar.tscn" id="2_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://cu7frjt2ul7pe" path="res://Art Assets/Player_Run-Sheet.png" id="2_vgqql"]
 [ext_resource type="Texture2D" uid="uid://c73w8bbv02p8q" path="res://Art Assets/Player_Walk-Sheet.png" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://bseu7sr8b0wt4" path="res://components/hurtbox.gd" id="5_3smsa"]
@@ -171,6 +172,11 @@ size = Vector2(13.875, 36.125)
 
 [node name="Player" type="CharacterBody2D" unique_id=465855377]
 script = ExtResource("1_fkybt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=632498646]
+
+[node name="healthUI" parent="CanvasLayer" unique_id=1650769158 node_paths=PackedStringArray("health_node") instance=ExtResource("2_f1ek2")]
+health_node = NodePath("../../Health")
 
 [node name="Health" type="Node" parent="." unique_id=862891923]
 script = ExtResource("6_x3wgy")

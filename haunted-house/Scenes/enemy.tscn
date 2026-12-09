@@ -94,7 +94,7 @@ metadata/_custom_type_script = "uid://cy06ughufakqa"
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("12_ta2yt")
-damage = 5
+damage = 10
 metadata/_custom_type_script = "uid://cbwrsb381wjqr"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1051531549]
@@ -119,6 +119,6 @@ shape = SubResource("CircleShape2D_1f85j")
 shape = SubResource("CircleShape2D_lyvsy")
 
 [connection signal="health_depleted" from="Health" to="." method="_on_health_health_depleted"]
-[connection signal="body_entered" from="detection area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_entered" from="detection area" to="." method="_on_follow_area_body_entered"]
+[connection signal="body_entered" from="detection area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="detection area" to="." method="_on_detection_area_body_exited"]
