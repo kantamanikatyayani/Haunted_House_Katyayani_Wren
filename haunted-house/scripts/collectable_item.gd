@@ -37,8 +37,8 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 		
-	if pickup_sound and has_node("AudioStreamPlayer2D"):
-		$AudioStreamPlayer2D.stream = pickup_sound
+	if pickup_sound and has_node("PickupAudio"):
+		$PickupAudio.stream = pickup_sound
 		
 	_setup_polishes()
 
@@ -81,19 +81,33 @@ func _on_body_entered(body):
 		var inventory = get_tree().get_first_node_in_group("inventory_ui")
 		if inventory and inventory.add_item(item_texture, item_name):
 			
-			# --- ADD THESE TWO LINES TO SAVE ACROSS ROOMS ---
+			# Save across rooms
 			GlobalInventory.add_item({"name": item_name, "texture": item_texture})
 			if item_id != "":
 				GlobalInventory.mark_picked_up(item_id)
-			# -----------------------------------------------
 			
-			$Sprite2D.visible = false
+			# Disable collision immediately so it can't be triggered twice
+			if has_node("CollisionShape2D"):
+				$CollisionShape2D.set_deferred("disabled", true)
+			
+			# Turn off the light immediately if present
 			if has_node("PointLight2D"):
 				$PointLight2D.visible = false
-			$CollisionShape2D.set_deferred("disabled", true)
 			
-			if has_node("AudioStreamPlayer2D") and $AudioStreamPlayer2D.stream != null:
-				$AudioStreamPlayer2D.play()
-				await $AudioStreamPlayer2D.finished
+			# Play the pickup sound
+			if has_node("PickupAudio") and $PickupAudio.stream != null:
+				$PickupAudio.play()
+			
+			# Smooth pickup animation: pop up and fade out instead of vanishing
+			if has_node("Sprite2D"):
+				var tween = create_tween().set_parallel(true)
+				tween.tween_property($Sprite2D, "scale", $Sprite2D.scale * 1.35, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				tween.tween_property($Sprite2D, "position:y", $Sprite2D.position.y - 12.0, 0.25)
+				tween.tween_property($Sprite2D, "modulate:a", 0.0, 0.25)
+				await tween.finished
+			
+			# Ensure audio finishes playing before freeing the node
+			if has_node("PickupAudio") and $PickupAudio.playing:
+				await $PickupAudio.finished
 				
 			queue_free()

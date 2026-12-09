@@ -6,7 +6,7 @@ signal time_expired_choice
 signal game_lost
 
 const TOTAL_ITEMS_NEEDED: int = 6
-@export var time_limit: float = 120.0
+@export var time_limit: float = 30.0
 
 var time_remaining: float = 120.0
 var is_timer_running: bool = false
@@ -27,7 +27,7 @@ func start_timer_on_movement() -> void:
 		is_timer_running = true
 
 func _process(delta: float) -> void:
-	if not is_timer_running or is_game_over:
+	if get_tree().paused or not is_timer_running or is_game_over:
 		return
 		
 	time_remaining -= delta

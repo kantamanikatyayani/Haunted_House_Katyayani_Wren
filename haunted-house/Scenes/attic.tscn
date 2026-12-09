@@ -1,12 +1,13 @@
 [gd_scene format=4 uid="uid://bbwddlwg6cdr7"]
 
-[ext_resource type="Script" uid="uid://cuhmdigd1o6gc" path="res://scripts/attic.gd" id="1_8qh1u"]
-[ext_resource type="Texture2D" uid="uid://b8m5y5ky0iht6" path="res://Art Assets/attic.png" id="2_vpe6d"]
-[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="3_k0mst"]
-[ext_resource type="Texture2D" uid="uid://4j1axlp32oug" path="res://Art Assets/attic_boxes.png" id="4_sue0y"]
-[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_3r6o7"]
-[ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="6_nax6m"]
-[ext_resource type="AudioStream" uid="uid://blkr7d1xcqims" path="res://audio Assets/wr-sound-library-forest-wind-ambiance-sound-no-copyright-infinite-567931.mp3" id="7_vpe6d"]
+[ext_resource type="Script" uid="uid://cuhmdigd1o6gc" path="res://scripts/attic.gd" id="1_du603"]
+[ext_resource type="Texture2D" uid="uid://b8m5y5ky0iht6" path="res://Art Assets/attic.png" id="1_u3w0m"]
+[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="3_6iy6b"]
+[ext_resource type="Texture2D" uid="uid://4j1axlp32oug" path="res://Art Assets/attic_boxes.png" id="4_6iy6b"]
+[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_5otn0"]
+[ext_resource type="Texture2D" uid="uid://d3cwwds3d6ojb" path="res://Art Assets/dress.png" id="6_k5kns"]
+[ext_resource type="AudioStream" uid="uid://dnxwcq7hv60yx" path="res://cloth-rustle.mp3" id="7_k5kns"]
+[ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="8_1wc4k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6135n"]
 texture = ExtResource("2_vpe6d")
@@ -83,6 +84,17 @@ item_texture = ExtResource("6_nax6m")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2108680672]
 stream = ExtResource("7_vpe6d")
 autoplay = true
+item_texture = ExtResource("6_k5kns")
+pickup_sound = ExtResource("7_k5kns")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1564822340]
+color = Color(0.101960786, 0.101960786, 0.18039216, 1)
+
+[node name="Lore_Note" parent="." unique_id=1520036384 instance=ExtResource("8_1wc4k")]
+position = Vector2(-16, -23)
+note_title = "Lace Hem"
+item_to_find = "Dress"
+note_text = "Locate the dress up here before it starts swaying on its own—it was stitched for someone who never left the rafters."
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]
