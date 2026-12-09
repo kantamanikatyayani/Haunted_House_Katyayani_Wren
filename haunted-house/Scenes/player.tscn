@@ -185,7 +185,7 @@ health_node = NodePath("../../Health")
 
 [node name="Health" type="Node" parent="." unique_id=862891923]
 script = ExtResource("6_x3wgy")
-max_health = 50
+max_health = 100
 metadata/_custom_type_script = "uid://cy06ughufakqa"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=605351111]
