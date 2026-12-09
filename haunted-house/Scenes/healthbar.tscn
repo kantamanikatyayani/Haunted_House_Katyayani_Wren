@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://2n3itne3j5fj"]
+
+[ext_resource type="Texture2D" uid="uid://cbo6r5ao1dvjx" path="res://Art Assets/backing.png" id="1_bngtt"]
+[ext_resource type="Script" uid="uid://cy06ughufakqa" path="res://components/health.gd" id="1_ilck6"]
+[ext_resource type="Texture2D" uid="uid://dkaxq45756xtr" path="res://Art Assets/frame.png" id="2_lv041"]
+[ext_resource type="Texture2D" uid="uid://bxmexhfc4c1kr" path="res://Art Assets/under.png" id="3_ilck6"]
+[ext_resource type="Script" uid="uid://wknvbhkw1fob" path="res://Scenes/health_bar.gd" id="5_pekq3"]
+
+[node name="healthUI" type="Control" unique_id=1650769158 node_paths=PackedStringArray("health_node")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_pekq3")
+health_node = NodePath("Health")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=172826956]
+texture_filter = 1
+layout_mode = 0
+offset_left = 921.0
+offset_top = 2.0
+offset_right = 1146.4839
+offset_bottom = 92.0
+max_value = 50.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("1_bngtt")
+texture_over = ExtResource("2_lv041")
+texture_progress = ExtResource("3_ilck6")
+
+[node name="Health" type="Node" parent="." unique_id=1311279786]
+script = ExtResource("1_ilck6")
+max_health = 100
+metadata/_custom_type_script = "uid://cy06ughufakqa"

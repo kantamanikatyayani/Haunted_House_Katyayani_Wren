@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://ddxlebywp25sx"]
 
 [ext_resource type="Texture2D" uid="uid://kgq5ccbxoy1k" path="res://Art Assets/Fading_Enemy_animation1.png" id="1_e1ltt"]
-[ext_resource type="Script" uid="uid://bcx4cjj4nmbmr" path="res://Scenes/enemy.gd" id="1_po0sg"]
+[ext_resource type="Script" uid="uid://bcx4cjj4nmbmr" path="res://scripts/enemy.gd" id="1_po0sg"]
+[ext_resource type="Script" uid="uid://cy06ughufakqa" path="res://components/health.gd" id="2_56vhr"]
 [ext_resource type="Texture2D" uid="uid://cr3siyvgwsai1" path="res://Art Assets/Fading_Enemy_animation2.png" id="2_dxifv"]
 [ext_resource type="Texture2D" uid="uid://copo3tkphbjo6" path="res://Art Assets/Fading_Enemy_animation3.png" id="3_pwjut"]
 [ext_resource type="Texture2D" uid="uid://dgq7i52s0s7w6" path="res://Art Assets/Fading_Enemy_animation4.png" id="4_n0g06"]
@@ -10,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://di13y2v65trkq" path="res://Art Assets/Enemy_animation_normal2.png" id="7_5hcft"]
 [ext_resource type="Texture2D" uid="uid://dccsyf70w6hun" path="res://Art Assets/Enemy_animation_normal3.png" id="8_nnovl"]
 [ext_resource type="Script" uid="uid://fimarewdl2hb" path="res://scripts/animated_sprite_2d.gd" id="9_jmwgi"]
+[ext_resource type="Script" uid="uid://cbwrsb381wjqr" path="res://components/hitbox.gd" id="12_ta2yt"]
+[ext_resource type="Script" uid="uid://bseu7sr8b0wt4" path="res://components/hurtbox.gd" id="13_ta2yt"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qi5v2"]
 animations = [{
@@ -48,25 +51,74 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyvsy"]
+size = Vector2(37.077293, 53.433044)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8qx4f"]
+radius = 86.00581
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1f85j"]
+radius = 71.00704
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_lyvsy"]
-radius = 348.24274
+radius = 102.01961
 
-[node name="Enemy" type="Node2D" unique_id=661886996]
+[node name="Enemy" type="CharacterBody2D" unique_id=510813799]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_po0sg")
+speed = 300
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1124438369]
+[node name="enemyghost" type="AnimatedSprite2D" parent="." unique_id=1124438369]
 texture_filter = 1
-position = Vector2(88.99999, 78)
-scale = Vector2(2.578125, 2.359375)
+scale = Vector2(0.32226563, 0.32226563)
 sprite_frames = SubResource("SpriteFrames_qi5v2")
-animation = &"normal"
+animation = &"fading"
 autoplay = "normal"
+frame = 2
+frame_progress = 0.15460163
 script = ExtResource("9_jmwgi")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=467371882]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=51489824]
+light_mask = 2
+visibility_layer = 2
+scale = Vector2(0.40429685, 0.3699929)
+shape = SubResource("RectangleShape2D_lyvsy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1423550898]
-position = Vector2(89, 69)
+[node name="Health" type="Node" parent="." unique_id=611352837]
+script = ExtResource("2_56vhr")
+max_health = 1
+metadata/_custom_type_script = "uid://cy06ughufakqa"
+
+[node name="HitBox" type="Area2D" parent="." unique_id=749078227]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("12_ta2yt")
+damage = 5
+metadata/_custom_type_script = "uid://cbwrsb381wjqr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1051531549]
+light_mask = 0
+visibility_layer = 2
+shape = SubResource("CircleShape2D_8qx4f")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1641834735 node_paths=PackedStringArray("health")]
+visibility_layer = 0
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("13_ta2yt")
+health = NodePath("../Health")
+metadata/_custom_type_script = "uid://bseu7sr8b0wt4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=352693980]
+shape = SubResource("CircleShape2D_1f85j")
+
+[node name="detection area" type="Area2D" parent="." unique_id=610046599]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection area" unique_id=1122378147]
 shape = SubResource("CircleShape2D_lyvsy")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="health_depleted" from="Health" to="." method="_on_health_health_depleted"]
+[connection signal="body_entered" from="detection area" to="." method="_on_follow_area_body_entered"]
+[connection signal="body_entered" from="detection area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection area" to="." method="_on_detection_area_body_exited"]

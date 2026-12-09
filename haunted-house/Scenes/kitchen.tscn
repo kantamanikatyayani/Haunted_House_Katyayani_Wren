@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://4pj3cn5pmh5" path="res://Art Assets/golden_apple.png" id="5_o8uib"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="6_jbuf1"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="7_o8uib"]
+[ext_resource type="AudioStream" uid="uid://blkr7d1xcqims" path="res://audio Assets/wr-sound-library-forest-wind-ambiance-sound-no-copyright-infinite-567931.mp3" id="9_kyp35"]
 [ext_resource type="AudioStream" uid="uid://bc1retel8irrr" path="res://mystical-chime.mp3" id="9_kr0tx"]
 [ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="10_2cl3g"]
 
@@ -151,7 +152,7 @@ position = Vector2(137, 152)
 shape = SubResource("RectangleShape2D_cetdd")
 
 [node name="Player" parent="." unique_id=465855377 instance=ExtResource("6_jbuf1")]
-position = Vector2(-42, 22)
+position = Vector2(-43, 28)
 
 [node name="GoldenApple" parent="." unique_id=155424401 instance=ExtResource("7_o8uib")]
 position = Vector2(40, 153)
@@ -165,6 +166,10 @@ color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 
 [node name="Lore_Note" parent="." unique_id=1520036384 instance=ExtResource("10_2cl3g")]
 position = Vector2(71, 41)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=668404000]
+stream = ExtResource("9_kyp35")
+autoplay = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="backyard" to="." method="_on_backyard_body_entered"]
