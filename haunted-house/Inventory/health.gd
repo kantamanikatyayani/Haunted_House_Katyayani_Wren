@@ -9,7 +9,6 @@ signal health_depleted(diff: int)
 @export var max_health: int = 3 : set = set_max_health, get = get_max_health
 @onready var health: int = max_health : set = set_health, get = get_health
 
-
 func set_max_health(value:int):
 	var clamped_value = 1 if value <= 0 else value
 	
@@ -18,13 +17,16 @@ func set_max_health(value:int):
 		max_health = value
 		max_health_changed.emit(difference)
 		
-		if health > max_health:
+		if health >= max_health:
 			health = max_health
 	
 func get_max_health() -> int:
 	return max_health
 	
 func set_health(value:int):
+	if value < health:
+		return
+	
 	var clamped_value = clampi(value, 0, max_health)
 	
 	if clamped_value != health:
@@ -32,8 +34,8 @@ func set_health(value:int):
 		health = value
 		health_changed.emit(difference)
 		
-	if health <= 0:
-		health_depleted.emit(health)
+		if health == 0:
+			health_depleted.emit()
 	
 func get_health():
 	return health

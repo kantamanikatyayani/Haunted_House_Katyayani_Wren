@@ -1,12 +1,11 @@
 [gd_scene format=4 uid="uid://cw41mgmgtov5n"]
 
 [ext_resource type="Texture2D" uid="uid://c1u3bviknl1vf" path="res://Art Assets/Bathroom.png" id="1_fgljo"]
-[ext_resource type="Script" uid="uid://dp0mpvvb50aaf" path="res://scripts/bathroom.gd" id="1_wncak"]
+[ext_resource type="Script" uid="uid://dp0mpvvb50aaf" path="res://Scenes/bathroom.gd" id="1_wncak"]
 [ext_resource type="Texture2D" uid="uid://tf7k8kxth8uh" path="res://Art Assets/sink_furniture.png" id="2_a8uwc"]
 [ext_resource type="Texture2D" uid="uid://bjy1hfl3jv0m4" path="res://Art Assets/key.png" id="3_snc4n"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="4_snc4n"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="5_objv1"]
-[ext_resource type="AudioStream" uid="uid://blkr7d1xcqims" path="res://audio Assets/wr-sound-library-forest-wind-ambiance-sound-no-copyright-infinite-567931.mp3" id="7_ntili"]
 [ext_resource type="AudioStream" uid="uid://q1vkidj4ke3i" path="res://picking-up-keys.mp3" id="7_ig7h1"]
 [ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="8_xparh"]
 
@@ -84,10 +83,6 @@ position = Vector2(-48, 72)
 note_title = "Rusty Tooth"
 item_to_find = "Key"
 note_text = "Grab the key before the drain starts breathing—something wet is tapping on the tiles from the other side of the mirror."
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=752690300]
-stream = ExtResource("7_ntili")
-autoplay = true
 
 [connection signal="area_shape_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_area_shape_entered"]
 [connection signal="body_entered" from="back2bedroom" to="." method="_on_back_2_bedroom_body_entered"]
