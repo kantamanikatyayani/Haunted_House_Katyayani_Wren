@@ -120,7 +120,7 @@ tile_map_data = PackedByteArray("AAD8/wEAAAABAAUAAAD8/wAAAAABAAUAAAD8////AAABAAU
 tile_set = SubResource("TileSet_lyvsy")
 
 [node name="Enemy" parent="." unique_id=510813799 instance=ExtResource("6_pvp75")]
-position = Vector2(3, -47)
+position = Vector2(17, -201)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=141979766]
 stream = ExtResource("7_lb4px")
