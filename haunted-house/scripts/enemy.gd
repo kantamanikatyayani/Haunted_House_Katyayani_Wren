@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 func _on_health_health_depleted(diff: int) -> void:
 	animated_sprite.play("fading")
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(3).timeout
 	queue_free()
 
 @export var speed = 75

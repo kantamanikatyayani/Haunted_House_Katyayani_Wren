@@ -7,10 +7,10 @@
 
 [node name="Player" parent="." unique_id=465855377 instance=ExtResource("2_6uqi0")]
 top_level = true
-position = Vector2(-82, -27)
+position = Vector2(-105, -9)
 
 [node name="Enemy" parent="." unique_id=510813799 instance=ExtResource("1_8uh7m")]
-position = Vector2(44, -69)
+position = Vector2(60, -25)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1634256321]
 position = Vector2(1, 3)
