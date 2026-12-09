@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://ddxlebywp25sx"]
+
+[ext_resource type="Texture2D" uid="uid://kgq5ccbxoy1k" path="res://Art Assets/Fading_Enemy_animation1.png" id="1_e1ltt"]
+[ext_resource type="Script" uid="uid://bcx4cjj4nmbmr" path="res://Scenes/enemy.gd" id="1_po0sg"]
+[ext_resource type="Script" uid="uid://cy06ughufakqa" path="res://components/health.gd" id="2_56vhr"]
+[ext_resource type="Texture2D" uid="uid://cr3siyvgwsai1" path="res://Art Assets/Fading_Enemy_animation2.png" id="2_dxifv"]
+[ext_resource type="Texture2D" uid="uid://copo3tkphbjo6" path="res://Art Assets/Fading_Enemy_animation3.png" id="3_pwjut"]
+[ext_resource type="Texture2D" uid="uid://dgq7i52s0s7w6" path="res://Art Assets/Fading_Enemy_animation4.png" id="4_n0g06"]
+[ext_resource type="Texture2D" uid="uid://bokg6exndyttv" path="res://Art Assets/Fading_Enemy_animation5.png" id="5_ar8e5"]
+[ext_resource type="Texture2D" uid="uid://bo8myyx4dvrmj" path="res://Art Assets/Enemy_animation_normal1.png" id="6_doop2"]
+[ext_resource type="Texture2D" uid="uid://di13y2v65trkq" path="res://Art Assets/Enemy_animation_normal2.png" id="7_5hcft"]
+[ext_resource type="Texture2D" uid="uid://dccsyf70w6hun" path="res://Art Assets/Enemy_animation_normal3.png" id="8_nnovl"]
+[ext_resource type="Script" uid="uid://fimarewdl2hb" path="res://scripts/animated_sprite_2d.gd" id="9_jmwgi"]
+[ext_resource type="Script" uid="uid://cbwrsb381wjqr" path="res://components/hitbox.gd" id="12_ta2yt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qi5v2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e1ltt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dxifv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pwjut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n0g06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ar8e5")
+}],
+"loop": 1,
+"name": &"fading",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_doop2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5hcft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_nnovl")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyvsy"]
+size = Vector2(59.314007, 63.62204)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8qx4f"]
+radius = 25.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lyvsy"]
+radius = 43.185646
+
+[node name="Enemy" type="CharacterBody2D" unique_id=510813799]
+script = ExtResource("1_po0sg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1124438369]
+texture_filter = 1
+position = Vector2(83.9375, 73.839775)
+scale = Vector2(0.4042969, 0.3699929)
+sprite_frames = SubResource("SpriteFrames_qi5v2")
+animation = &"normal"
+autoplay = "normal"
+script = ExtResource("9_jmwgi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D" unique_id=51489824]
+position = Vector2(0.15458679, -2.2697048)
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_lyvsy")
+
+[node name="Health" type="Node" parent="." unique_id=611352837]
+script = ExtResource("2_56vhr")
+metadata/_custom_type_script = "uid://cy06ughufakqa"
+
+[node name="HitBox" type="Area2D" parent="." unique_id=749078227]
+collision_mask = 0
+script = ExtResource("12_ta2yt")
+metadata/_custom_type_script = "uid://cbwrsb381wjqr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1051531549]
+position = Vector2(81, 70)
+shape = SubResource("CircleShape2D_8qx4f")
+
+[node name="detection area" type="Area2D" parent="." unique_id=610046599]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection area" unique_id=1122378147]
+position = Vector2(80, 68)
+shape = SubResource("CircleShape2D_lyvsy")
+
+[connection signal="health_depleted" from="Health" to="." method="_on_health_health_depleted"]
+[connection signal="body_entered" from="detection area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_entered" from="detection area" to="." method="_on_follow_area_body_entered"]
+[connection signal="body_exited" from="detection area" to="." method="_on_detection_area_body_exited"]
