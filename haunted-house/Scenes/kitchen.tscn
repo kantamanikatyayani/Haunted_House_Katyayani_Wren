@@ -165,9 +165,6 @@ color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 
 [node name="Lore_Note" parent="." unique_id=1520036384 instance=ExtResource("10_2cl3g")]
 position = Vector2(71, 41)
-note_title = "Tarnished Peel"
-item_to_find = "Golden Apple"
-note_text = "Take the golden apple and don't listen to the stove—whatever is cooking in here thinks you're the next ingredient."
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="backyard" to="." method="_on_backyard_body_entered"]

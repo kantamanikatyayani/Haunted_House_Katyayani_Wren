@@ -120,6 +120,9 @@ pickup_sound = ExtResource("6_3lkww")
 color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 
 [node name="Lore_Note" parent="." unique_id=1520036384 instance=ExtResource("7_4c7va")]
+note_title = "Cold Band"
+item_to_find = "Ring"
+note_text = "Find the ring before the hallway stretches—someone wore it the night they vanished, and their fingers are still reaching from the dark."
 
 [connection signal="body_entered" from="attic2D" to="." method="_on_attic_2d_body_entered"]
 [connection signal="body_entered" from="attic2D" to="." method="_on_area_2d_body_entered"]
