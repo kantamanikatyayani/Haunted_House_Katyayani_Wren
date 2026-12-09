@@ -1,13 +1,12 @@
 [gd_scene format=4 uid="uid://ctqt1lui2ei3l"]
 
-[ext_resource type="Script" uid="uid://de7hok7uy6yym" path="res://scripts/bedroom.gd" id="1_1bedt"]
+[ext_resource type="Script" uid="uid://de7hok7uy6yym" path="res://Scenes/bedroom.gd" id="1_1bedt"]
 [ext_resource type="Texture2D" uid="uid://djmm2p7ar1y1x" path="res://Art Assets/Bedroom.png" id="1_nctj4"]
 [ext_resource type="Texture2D" uid="uid://d3f8iuitqnwar" path="res://Art Assets/bed_furniture.png" id="2_7bxbb"]
 [ext_resource type="Texture2D" uid="uid://ssq1pyuyakst" path="res://Art Assets/table_furniture.png" id="3_1bedt"]
 [ext_resource type="Texture2D" uid="uid://cols0vfug5m4h" path="res://Art Assets/porcelain_doll.png" id="4_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="6_5fxfa"]
 [ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="6_jx6fm"]
-[ext_resource type="AudioStream" uid="uid://blkr7d1xcqims" path="res://audio Assets/wr-sound-library-forest-wind-ambiance-sound-no-copyright-infinite-567931.mp3" id="8_ec37b"]
 [ext_resource type="AudioStream" uid="uid://85o102hnmwnp" path="res://doll-voice-creepy-laugh-.mp3" id="8_kmi0g"]
 [ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="9_2id1l"]
 
@@ -68,7 +67,7 @@ tile_set = SubResource("TileSet_gru6s")
 [node name="Collision barriers" type="TileMapLayer" parent="TileMap" unique_id=237145713]
 visible = false
 use_parent_material = true
-tile_map_data = PackedByteArray("AAAHAP7/AQAFAAEAAAAHAP3/AQAFAAEAAAAHAPz/AQAFAAEAAAAHAPv/AQAFAAEAAAAHAPr/AQAFAAEAAAAHAPn/AQAFAAEAAAAHAPj/AQAFAAEAAAAHAPf/AQAFAAEAAAAHAPb/AQAFAAEAAAAGAPb/AQAFAAEAAAAGAPX/AQAFAAEAAAAFAPX/AQAFAAEAAAAEAPX/AQAFAAEAAAADAPX/AQAFAAEAAAACAPX/AQAFAAEAAAABAPX/AQAFAAEAAAAAAPX/AQAFAAEAAAD///X/AQAFAAEAAAD+//X/AQAFAAEAAAD9//X/AQAFAAEAAAD8//X/AQAFAAEAAAD7//X/AQAFAAEAAAD6//X/AQAFAAEAAAD5//X/AQAFAAEAAAD4//X/AQAFAAEAAAD4//b/AQAFAAEAAAD3//b/AQAFAAEAAAD3//f/AQAFAAEAAAD3//j/AQAFAAEAAAD3//n/AQAFAAEAAAD3//r/AQAFAAEAAAD3//v/AQAFAAEAAAD3//z/AQAFAAEAAAD3//3/AQAFAAEAAAD3//7/AQAFAAEAAAD3////AQAFAAEAAAD3/wAAAQAFAAEAAAD3/wEAAQAFAAEAAAD3/wIAAQAFAAEAAAD4/wIAAQAFAAEAAAD4/wMAAQAFAAEAAAD5/wMAAQAFAAEAAAD6/wMAAQAFAAEAAAD7/wMAAQAFAAEAAAD8/wMAAQAFAAEAAAD9/wMAAQAFAAEAAAD+/wMAAQAFAAEAAAD//wMAAQAFAAEAAAAAAAMAAQAFAAEAAAABAAMAAQAFAAEAAAACAAMAAQAFAAEAAAADAAMAAQAFAAEAAAAEAAMAAQAFAAEAAAAFAAMAAQAFAAEAAAAGAAMAAQAFAAEAAAAHAAMAAQAFAAEAAAAHAAIAAQAFAAEAAAAIAP7/AQAFAAEAAAAIAP//AQAFAAEAAAAIAAAAAQAFAAEAAAAIAAEAAQAFAAEAAAAIAAIAAQAFAAEAAAA=")
+tile_map_data = PackedByteArray("AAAHAP7/AQAFAAEAAAAHAP3/AQAFAAEAAAAHAPz/AQAFAAEAAAAHAPv/AQAFAAEAAAAHAPr/AQAFAAEAAAAHAPn/AQAFAAEAAAAHAPj/AQAFAAEAAAAHAPf/AQAFAAEAAAAHAPb/AQAFAAEAAAAGAPb/AQAFAAEAAAAGAPX/AQAFAAEAAAAFAPX/AQAFAAEAAAAEAPX/AQAFAAEAAAADAPX/AQAFAAEAAAACAPX/AQAFAAEAAAABAPX/AQAFAAEAAAAAAPX/AQAFAAEAAAD///X/AQAFAAEAAAD+//X/AQAFAAEAAAD9//X/AQAFAAEAAAD8//X/AQAFAAEAAAD7//X/AQAFAAEAAAD6//X/AQAFAAEAAAD5//X/AQAFAAEAAAD4//X/AQAFAAEAAAD4//b/AQAFAAEAAAD3//b/AQAFAAEAAAD3//f/AQAFAAEAAAD3//j/AQAFAAEAAAD3//n/AQAFAAEAAAD3//r/AQAFAAEAAAD3//v/AQAFAAEAAAD3//z/AQAFAAEAAAD3//3/AQAFAAEAAAD3//7/AQAFAAEAAAD3////AQAFAAEAAAD3/wAAAQAFAAEAAAD3/wEAAQAFAAEAAAD3/wIAAQAFAAEAAAD4/wIAAQAFAAEAAAD4/wMAAQAFAAEAAAD5/wMAAQAFAAEAAAD6/wMAAQAFAAEAAAD7/wMAAQAFAAEAAAD8/wMAAQAFAAEAAAD9/wMAAQAFAAEAAAD+/wMAAQAFAAEAAAD//wMAAQAFAAEAAAAAAAMAAQAFAAEAAAABAAMAAQAFAAEAAAACAAMAAQAFAAEAAAADAAMAAQAFAAEAAAAEAAMAAQAFAAEAAAAFAAMAAQAFAAEAAAAGAAMAAQAFAAEAAAAHAAMAAQAFAAEAAAAHAAIAAQAFAAEAAAAGAP7/AQAFAAEAAAAIAP7/AQAFAAEAAAAIAP//AQAFAAEAAAAIAAAAAQAFAAEAAAAIAAEAAQAFAAEAAAAIAAIAAQAFAAEAAAA=")
 tile_set = SubResource("TileSet_gru6s")
 
 [node name="BedFurniture" type="Sprite2D" parent="." unique_id=895396953]
@@ -115,10 +114,6 @@ position = Vector2(73, -28)
 note_title = "Porcelain Gaze"
 item_to_find = "Doll"
 note_text = "Find the doll and keep your eyes on its face—every time you blink, it sits a little closer to the foot of the bed."
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1634828008]
-stream = ExtResource("8_ec37b")
-autoplay = true
 
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_bathroom_2d_body_entered"]
 [connection signal="body_entered" from="bathroom2D" to="." method="_on_area_2d_body_entered"]
