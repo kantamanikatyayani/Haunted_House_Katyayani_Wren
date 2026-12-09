@@ -1,15 +1,24 @@
 [gd_scene format=4 uid="uid://nxl13nqrirp8"]
 
-[ext_resource type="Script" uid="uid://c3n8aa7rp0tln" path="res://scripts/hallway.gd" id="1_5dfa3"]
-[ext_resource type="Texture2D" uid="uid://b36d63ikr3bu6" path="res://Art Assets/TilesetHallway.png" id="1_dclmn"]
-[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="3_cd346"]
-[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="4_i6vy2"]
-[ext_resource type="Texture2D" uid="uid://b3dt5313e8j58" path="res://Inventory/ring.tres" id="5_3lkww"]
-[ext_resource type="AudioStream" uid="uid://boledoa2rmwvg" path="res://lid-close.mp3" id="6_3lkww"]
-[ext_resource type="PackedScene" uid="uid://s4wk52f4xkbp" path="res://lore_note.tscn" id="7_4c7va"]
+[ext_resource type="Script" uid="uid://c3n8aa7rp0tln" path="res://scripts/hallway.gd" id="1_2y8l7"]
+[ext_resource type="PackedScene" uid="uid://clvwrcstgc4r8" path="res://Scenes/player.tscn" id="2_8nnq2"]
+[ext_resource type="PackedScene" uid="uid://226mmieq4etw" path="res://Scenes/collectable_item.tscn" id="3_bu6tx"]
+[ext_resource type="Texture2D" uid="uid://b3dt5313e8j58" path="res://Inventory/ring.tres" id="4_tnwev"]
+[ext_resource type="Texture2D" uid="uid://b36d63ikr3bu6" path="res://Art Assets/TilesetHallway.png" id="5_ic8fi"]
+[ext_resource type="PackedScene" uid="uid://ddxlebywp25sx" path="res://Scenes/enemy.tscn" id="6_pvp75"]
+[ext_resource type="AudioStream" uid="uid://blkr7d1xcqims" path="res://audio Assets/wr-sound-library-forest-wind-ambiance-sound-no-copyright-infinite-567931.mp3" id="7_lb4px"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6vy2"]
+size = Vector2(16, 49)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyvsy"]
+size = Vector2(9.5, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qx4f"]
+size = Vector2(8, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eacex"]
-texture = ExtResource("1_dclmn")
+texture = ExtResource("5_ic8fi")
 0:0/0 = 0
 2:0/0 = 0
 4:0/0 = 0
@@ -51,23 +60,50 @@ texture = ExtResource("1_dclmn")
 1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_lyvsy"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 255
+physics_layer_0/collision_mask = 255
 sources/0 = SubResource("TileSetAtlasSource_eacex")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6vy2"]
-size = Vector2(16, 49)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyvsy"]
-size = Vector2(9.5, 31)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qx4f"]
-size = Vector2(8, 32)
-
 [node name="Hallway" type="Node2D" unique_id=733406437]
-script = ExtResource("1_5dfa3")
+script = ExtResource("1_2y8l7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=55331658]
+offset = Vector2(0, -100)
+zoom = Vector2(2, 1.6)
+
+[node name="Player" parent="." unique_id=465855377 instance=ExtResource("2_8nnq2")]
+top_level = true
+position = Vector2(21, 59)
+
+[node name="attic2D" type="Area2D" parent="." unique_id=83666271]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attic2D" unique_id=1743923096]
+position = Vector2(120, -25)
+shape = SubResource("RectangleShape2D_i6vy2")
+
+[node name="bedroom2D" type="Area2D" parent="." unique_id=2071340357]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bedroom2D" unique_id=952659180]
+position = Vector2(-171, -208)
+shape = SubResource("RectangleShape2D_lyvsy")
+
+[node name="kitchen2D" type="Area2D" parent="." unique_id=1071707740]
+position = Vector2(-171.75, -208)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen2D" unique_id=1410007508]
+position = Vector2(391.75, 0)
+shape = SubResource("RectangleShape2D_8qx4f")
+
+[node name="ring" parent="." unique_id=155424401 instance=ExtResource("3_bu6tx")]
+position = Vector2(99.00001, -22)
+scale = Vector2(0.3, 0.3)
+item_id = "ring.tres"
+item_texture = ExtResource("4_tnwev")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1593796875]
+show_behind_parent = true
 texture_filter = 1
+position = Vector2(-7.6293945e-06, 0)
 tile_set = SubResource("TileSet_lyvsy")
 format = 2
 
@@ -83,6 +119,12 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AAD8/wEAAAABAAUAAAD8/wAAAAABAAUAAAD8////AAABAAUAAAD8//7/AAABAAUAAAD8//3/AAABAAUAAAD8//z/AAABAAUAAAD8//v/AAABAAUAAAD8//r/AAABAAUAAAD8//n/AAABAAUAAAD8//j/AAABAAUAAAD8//f/AAABAAUAAAD8//b/AAABAAUAAAD7//b/AAABAAUAAAD6//b/AAABAAUAAAD5//b/AAABAAUAAAD4//b/AAABAAUAAAD3//b/AAABAAUAAAD2//b/AAABAAUAAAD1//X/AAABAAUAAAD1//T/AAABAAUAAAD1/+7/AAABAAUAAAD1/+//AAABAAUAAAD1/+3/AAABAAUAAAD2/+3/AAABAAUAAAD3/+3/AAABAAUAAAD4/+3/AAABAAUAAAD5/+3/AAABAAUAAAD6/+3/AAABAAUAAAD7/+3/AAABAAUAAAD8/+3/AAABAAUAAAD9/+3/AAABAAUAAAD+/+3/AAABAAUAAAD//+3/AAABAAUAAAAAAO3/AAABAAUAAAAMAO3/AAABAAUAAAALAO3/AAABAAUAAAAKAO3/AAABAAUAAAABAO3/AAABAAUAAAACAO3/AAABAAUAAAADAO3/AAABAAUAAAAEAO3/AAABAAUAAAAFAO3/AAABAAUAAAAGAO3/AAABAAUAAAAHAO3/AAABAAUAAAAIAO3/AAABAAUAAAAJAO3/AAABAAUAAAANAO7/AAABAAUAAAANAO//AAABAAUAAAANAPT/AAABAAUAAAANAPX/AAABAAUAAAAMAPb/AAABAAUAAAALAPb/AAABAAUAAAAKAPb/AAABAAUAAAAJAPb/AAABAAUAAAAIAPb/AAABAAUAAAAHAPb/AAABAAUAAAAGAPb/AAABAAUAAAAFAPb/AAABAAUAAAAEAPb/AAABAAUAAAADAPb/AAABAAUAAAADAPf/AAABAAUAAAADAPj/AAABAAUAAAADAPn/AAABAAUAAAAEAPn/AAABAAUAAAAFAPn/AAABAAUAAAAGAPn/AAABAAUAAAAHAPn/AAABAAUAAAAHAAEAAAABAAUAAAAGAAEAAAABAAUAAAAFAAEAAAABAAUAAAAEAAEAAAABAAUAAAADAAEAAAABAAUAAAADAAIAAAABAAUAAAADAAMAAAABAAUAAAADAAQAAAABAAUAAAADAAUAAAABAAUAAAD8/wQAAAABAAUAAAD8/wMAAAABAAUAAAD9/wQAAAABAAUAAAD9/wMAAAABAAUAAAD9/wIAAAABAAUAAAD9/wUAAAABAAUAAAD8/wIAAAABAAUAAAD8/wUAAAABAAUAAAD+/wUAAAABAAUAAAD+/wQAAAABAAUAAAD+/wMAAAABAAUAAAD+/wIAAAABAAUAAAD+/wEAAAABAAUAAAD+/wAAAAABAAUAAAD+////AAABAAUAAAD+//7/AAABAAUAAAD+//3/AAABAAUAAAD+//z/AAABAAUAAAD+//v/AAABAAUAAAD+//r/AAABAAUAAAD+//n/AAABAAUAAAD+//j/AAABAAUAAAD+//f/AAABAAUAAAD+//b/AAABAAUAAAD+//X/AAABAAUAAAD9//X/AAABAAUAAAD8//X/AAABAAUAAAD7//X/AAABAAUAAAD6//X/AAABAAUAAAD5//X/AAABAAUAAAD4//X/AAABAAUAAAD3//X/AAABAAUAAAD2//X/AAABAAUAAAD9//b/AAABAAUAAAD9//f/AAABAAUAAAD9//j/AAABAAUAAAD9//7/AAABAAUAAAD9////AAABAAUAAAD9/wAAAAABAAUAAAD9/wEAAAABAAUAAAD9//3/AAABAAUAAAD9//z/AAABAAUAAAD9//v/AAABAAUAAAD9//r/AAABAAUAAAD9//n/AAABAAUAAAAMAPX/AAABAAUAAAALAPX/AAABAAUAAAAKAPX/AAABAAUAAAAJAPX/AAABAAUAAAAIAPX/AAABAAUAAAAHAPX/AAABAAUAAAAGAPX/AAABAAUAAAAFAPX/AAABAAUAAAAEAPX/AAABAAUAAAADAPX/AAABAAUAAAACAPX/AAABAAUAAAACAPb/AAABAAUAAAACAPf/AAABAAUAAAACAPj/AAABAAUAAAACAPn/AAABAAUAAAACAPr/AAABAAUAAAAHAPr/AAABAAUAAAAGAPr/AAABAAUAAAAFAPr/AAABAAUAAAAEAPr/AAABAAUAAAADAPr/AAABAAUAAAACAAAAAAABAAUAAAACAAEAAAABAAUAAAACAAIAAAABAAUAAAACAAMAAAABAAUAAAACAAQAAAABAAUAAAACAAUAAAABAAUAAAAHAAAAAAABAAUAAAAGAAAAAAABAAUAAAAFAAAAAAABAAUAAAAEAAAAAAABAAUAAAADAAAAAAABAAUAAAAMAO7/AAABAAUAAAALAO7/AAABAAUAAAAKAO7/AAABAAUAAAAJAO7/AAABAAUAAAAIAO7/AAABAAUAAAAHAO7/AAABAAUAAAAGAO7/AAABAAUAAAAFAO7/AAABAAUAAAAEAO7/AAABAAUAAAADAO7/AAABAAUAAAACAO7/AAABAAUAAAABAO7/AAABAAUAAAAAAO7/AAABAAUAAAD//+7/AAABAAUAAAD+/+7/AAABAAUAAAD9/+7/AAABAAUAAAD8/+7/AAABAAUAAAD7/+7/AAABAAUAAAD6/+7/AAABAAUAAAD5/+7/AAABAAUAAAD4/+7/AAABAAUAAAD3/+7/AAABAAUAAAD2/+7/AAABAAUAAAAHAPv/AAABAAUAAAAHAPz/AAABAAUAAAA=")
 tile_set = SubResource("TileSet_lyvsy")
 
+[node name="Enemy" parent="." unique_id=510813799 instance=ExtResource("6_pvp75")]
+position = Vector2(17, -201)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=141979766]
+stream = ExtResource("7_lb4px")
+autoplay = true
 [node name="Player" parent="TileMap" unique_id=465855377 instance=ExtResource("3_cd346")]
 position = Vector2(-1, 66)
 

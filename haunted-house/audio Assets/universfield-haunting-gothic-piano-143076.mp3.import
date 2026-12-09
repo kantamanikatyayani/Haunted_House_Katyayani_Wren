@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dfsujsdv3llvg"
+path="res://.godot/imported/universfield-haunting-gothic-piano-143076.mp3-6e043df7f5449b27f17e0f56e02cdc0a.mp3str"
+
+[deps]
+
+source_file="res://audio Assets/universfield-haunting-gothic-piano-143076.mp3"
+dest_files=["res://.godot/imported/universfield-haunting-gothic-piano-143076.mp3-6e043df7f5449b27f17e0f56e02cdc0a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
