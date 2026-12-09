@@ -58,10 +58,10 @@ size = Vector2(37.077293, 53.433044)
 radius = 53.037724
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1f85j"]
-radius = 78.00641
+radius = 116.03879
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lyvsy"]
-radius = 39.012817
+radius = 74.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=510813799]
 collision_layer = 0
@@ -94,7 +94,7 @@ metadata/_custom_type_script = "uid://cy06ughufakqa"
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("12_ta2yt")
-damage = 10
+damage = 5
 metadata/_custom_type_script = "uid://cbwrsb381wjqr"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1051531549]
