@@ -104,6 +104,7 @@ shape = SubResource("RectangleShape2D_lyvsy")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1585633553]
 stream = ExtResource("6_57y8o")
 autoplay = true
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1023801462]
 color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 

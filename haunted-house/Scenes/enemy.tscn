@@ -55,13 +55,13 @@ animations = [{
 size = Vector2(37.077293, 53.433044)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qx4f"]
-radius = 86.00581
+radius = 51.009804
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1f85j"]
-radius = 71.00704
+radius = 44.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lyvsy"]
-radius = 102.01961
+radius = 34.058773
 
 [node name="Enemy" type="CharacterBody2D" unique_id=510813799]
 collision_layer = 0
